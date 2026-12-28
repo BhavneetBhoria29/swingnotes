@@ -2,10 +2,10 @@
 import json
 import os
 import time
+from typing import Literal
 
 import httpx
 from pydantic import BaseModel
-from typing import Literal
 
 from .analysis import RANGES, find_issues
 from .guard import check
@@ -24,69 +24,71 @@ class Note(BaseModel):
     points: list[Point]
 
 
-SYSTEM = """You write short notes for a golf coach.
-Rules:
-- Write one advice for each finding, using its metric as the key.
-- Each advice is one or two plain sentences in {language}.
-- Tell the player to move from the current value to the target value.
-- Only use those two numbers. Never add other numbers, ranges, reps or percentages.
-- Do not mention injuries or medical topics."""
+class Advice(BaseModel):
+    """All the model has to write. Code already knows the metric and direction."""
+    advice: str
 
 
-def build_messages(issues: list[dict], lang: str) -> list[dict]:
-    findings = [
-        {
-            "metric": i["metric"],
-            "name": RANGES[i["metric"]][lang],
-            "unit": RANGES[i["metric"]]["unit"],
-            "meaning": RANGES[i["metric"]]["meaning"],
-            "change": "increase" if i["direction"] == "too_low" else "decrease",
-            # The model never sees the range, so it can't pick the wrong end of it.
-            "current_value": i["value"],
-            "target_value": i["target"],
-        }
-        for i in issues
-    ]
+SYSTEM = """You write short notes for a golf coach in {language}.
+Write one or two plain sentences that tell the player to move from the current value to the target.
+Name the target. Use no other numbers. Do not mention injuries or medical topics."""
+
+# Made-up metrics, so the model copies the style and not the content.
+EXAMPLES = {
+    "en": [
+        ("Stance width (distance between the feet)\nNow: 62 cm\nTarget: 55 cm\nChange: decrease",
+         "Your stance width is 62 cm, so bring it down to 55 cm. Set your feet a little closer together."),
+        ("Knee flex (how far the knees bend at address)\nNow: 14 degrees\nTarget: 20 degrees\nChange: increase",
+         "Your knee flex is 14 degrees, so increase it to 20 degrees. Sit a little deeper as you set up."),
+    ],
+    "de": [
+        ("Standbreite (distance between the feet)\nNow: 62 cm\nTarget: 55 cm\nChange: decrease",
+         "Deine Standbreite liegt bei 62 cm, reduziere sie auf 55 cm. Stell die Füße etwas enger zusammen."),
+        ("Kniebeugung (how far the knees bend at address)\nNow: 14 degrees\nTarget: 20 degrees\nChange: increase",
+         "Deine Kniebeugung liegt bei 14 Grad, erhöhe sie auf 20 Grad. Geh beim Ansprechen etwas tiefer."),
+    ],
+}
+
+
+def build_messages(issue: dict, lang: str) -> list[dict]:
+    """One finding per request, written as plain text."""
+    r = RANGES[issue["metric"]]
+    change = "increase" if issue["direction"] == "too_low" else "decrease"
+    finding = (f"{r[lang][0].upper()}{r[lang][1:]} ({r['meaning']})\n"
+               f"Now: {issue['value']} {r['unit']}\n"
+               f"Target: {issue['target']} {r['unit']}\n"
+               f"Change: {change}")
     language = {"en": "English", "de": "German"}[lang]
-    return [
-        {"role": "system", "content": SYSTEM.format(language=language)},
-        {"role": "user", "content": "Findings:\n" + json.dumps(findings, ensure_ascii=False)},
-    ]
+    messages = [{"role": "system", "content": SYSTEM.format(language=language)}]
+    for question, answer in EXAMPLES[lang]:
+        messages.append({"role": "user", "content": question})
+        messages.append({"role": "assistant",
+                         "content": json.dumps({"advice": answer}, ensure_ascii=False)})
+    return messages + [{"role": "user", "content": finding}]
 
 
-def schema_for(issues: list[dict]) -> dict:
-    """One text field per finding, so duplicates and wrong metrics can't happen."""
-    metrics = [i["metric"] for i in issues]
-    return {
-        "type": "object",
-        "properties": {m: {"type": "string"} for m in metrics},
-        "required": metrics,
-        "additionalProperties": False,
-    }
+def ask_model(client: httpx.Client, model: str, messages: list[dict]) -> str:
+    response = client.post(f"{OLLAMA_URL}/api/chat", json={
+        "model": model,
+        "messages": messages,
+        "format": Advice.model_json_schema(),  # forces valid JSON in our shape
+        "stream": False,
+        "options": {"temperature": 0, "seed": 42, "num_ctx": 2048, "num_predict": 150},
+    })
+    response.raise_for_status()
+    return response.json()["message"]["content"]
 
 
 def parse_note(raw: str, issues: list[dict]) -> dict:
-    """Turn the model's answer into points. Raises ValueError if it can't."""
+    """Read a saved answer from any version. Raises ValueError if it's broken."""
     data = json.loads(raw)
     if not isinstance(data, dict):
         raise ValueError("expected a JSON object")
-    if "points" not in data:  # results saved before v4 already have points
+    if "points" not in data:  # v4 used one field per metric
         directions = {i["metric"]: i["direction"] for i in issues}
         data = {"points": [{"metric": m, "direction": directions.get(m), "advice": text}
                            for m, text in data.items()]}
     return Note.model_validate(data).model_dump()
-
-
-def ask_model(client: httpx.Client, model: str, messages: list[dict], schema: dict) -> str:
-    response = client.post(f"{OLLAMA_URL}/api/chat", json={
-        "model": model,
-        "messages": messages,
-        "format": schema,  # forces valid JSON in our shape
-        "stream": False,
-        "options": {"temperature": 0, "seed": 42, "num_ctx": 2048, "num_predict": 400},
-    })
-    response.raise_for_status()
-    return response.json()["message"]["content"]
 
 
 def template_note(issues: list[dict], lang: str) -> dict:
@@ -117,17 +119,20 @@ def coach(swing: dict, model: str = MODELS[0], lang: str = "en",
     client = client or httpx.Client(timeout=120)
     start = time.perf_counter()
     try:
-        raw = ask_model(client, model, build_messages(issues, lang), schema_for(issues))
+        answers = [ask_model(client, model, build_messages(i, lang)) for i in issues]
     finally:
         if own_client:
             client.close()
     result["seconds"] = round(time.perf_counter() - start, 2)
 
     try:
-        note = parse_note(raw, issues)
+        note = {"points": [{"metric": i["metric"], "direction": i["direction"],
+                            "advice": Advice.model_validate_json(a).advice}
+                           for i, a in zip(issues, answers)]}
+        raw = json.dumps(note, ensure_ascii=False)
         problems = check(note, issues)
     except ValueError:  # covers broken JSON and wrong types
-        note, problems = None, ["invalid_json"]
+        note, raw, problems = None, "\n".join(answers), ["invalid_json"]
 
     result["problems"] = problems
     result["raw"] = raw  # kept so you can read what failed

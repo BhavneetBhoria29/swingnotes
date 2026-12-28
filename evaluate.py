@@ -21,8 +21,7 @@ report = {}
 with httpx.Client(timeout=300) as client:
     for model in args.models:
         # Warm up so model loading time doesn't distort the first result.
-        ask_model(client, model, [{"role": "user", "content": "Say ok."}],
-                  {"type": "object", "properties": {"ok": {"type": "boolean"}}})
+        ask_model(client, model, [{"role": "user", "content": "Say ok."}])
         results = [{"id": r["id"], **coach(r["swing"], model, args.lang, client)} for r in rows]
         called = [r for r in results if r["source"] != "none"]
         passed = sum(r["source"] == "model" for r in called)

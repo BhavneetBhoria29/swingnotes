@@ -33,6 +33,39 @@ def numbers_in(text: str) -> list[float]:
     return [float(n.replace(",", ".")) for n in NUMBER.findall(text)]
 
 
+def readable(text: str) -> bool:
+    """False for leftovers such as "> 100", "{target_value}" or runaway text."""
+    return not re.search(r"[{}<>\[\]]", text) and 3 <= len(text.split()) <= 60
+
+
+def check_point(advice: str, issue: dict) -> list[str]:
+    if not readable(advice):
+        return ["unreadable"]
+    problems = []
+    text = RATIO_SUFFIX.sub("", advice) if issue["metric"] == "tempo_ratio" else advice
+    numbers = set(numbers_in(text))
+
+    # A number must belong to THIS metric, not just appear somewhere.
+    if numbers - {float(issue[k]) for k in ("value", "low", "high", "gap")}:
+        problems.append("invented_number")
+
+    # Too high should aim for the top of the range, too low for the bottom.
+    near, far = ("high", "low") if issue["direction"] == "too_high" else ("low", "high")
+    target = float(issue[near])
+    range_ends = {float(n.replace(",", ".")) for n in RANGE_END.findall(text)}
+    if float(issue[far]) in numbers and target not in numbers:
+        problems.append("wrong_target")
+    # "Aim for 3.5 to 4.1" is wrong when 4.1 is the value being corrected.
+    elif float(issue["value"]) in range_ends:
+        problems.append("wrong_target")
+
+    if wrong_way(advice, issue):
+        problems.append("wrong_advice")
+    if not problems and target not in numbers:
+        problems.append("missing_target")
+    return problems
+
+
 def check(note: dict, issues: list[dict]) -> list[str]:
     """Return a list of problems. An empty list means the note passed."""
     problems = []
@@ -43,33 +76,11 @@ def check(note: dict, issues: list[dict]) -> list[str]:
         problems.append("wrong_metrics")
     if len(metrics) != len(set(metrics)):
         problems.append("duplicate_point")
-
     for p in note["points"]:
         issue = expected.get(p["metric"])
         if issue is None:
             continue
         if p["direction"] != issue["direction"]:
             problems.append("wrong_direction")
-
-        text = p["advice"]
-        if p["metric"] == "tempo_ratio":
-            text = RATIO_SUFFIX.sub("", text)
-        numbers = set(numbers_in(text))
-
-        # A number must belong to THIS metric, not just appear somewhere.
-        allowed = {float(issue[k]) for k in ("value", "low", "high", "gap")}
-        if numbers - allowed:
-            problems.append("invented_number")
-
-        # Too high should aim for the top of the range, too low for the bottom.
-        near, far = ("high", "low") if issue["direction"] == "too_high" else ("low", "high")
-        if float(issue[far]) in numbers and float(issue[near]) not in numbers:
-            problems.append("wrong_target")
-        # "Aim for 3.5 to 4.1" is wrong when 4.1 is the value being corrected.
-        elif any(float(end.replace(",", ".")) == float(issue["value"])
-                 for end in RANGE_END.findall(text)):
-            problems.append("wrong_target")
-
-        if wrong_way(p["advice"], issue):
-            problems.append("wrong_advice")
+        problems += check_point(p["advice"], issue)
     return problems
