@@ -5,7 +5,7 @@ import httpx
 import pytest
 
 from swingnotes.analysis import find_issues
-from swingnotes.coach import coach, template_note
+from swingnotes.coach import build_messages, coach, template_note
 from swingnotes.guard import check
 
 GOOD = {"shoulder_turn_deg": 90, "hip_turn_deg": 42, "tempo_ratio": 3.0, "clubhead_speed_mph": 95}
@@ -87,3 +87,8 @@ def test_duplicate_point():
     issues = find_issues({**GOOD, "shoulder_turn_deg": 70})
     point = template_note(issues, "en")["points"][0]
     assert check({"points": [point, point]}, issues) == ["duplicate_point"]
+
+
+def test_prompt_explains_each_metric():
+    prompt = build_messages(find_issues(BAD), "en")[1]["content"]
+    assert "backswing time divided by downswing time" in prompt

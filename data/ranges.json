@@ -1,6 +1,6 @@
 {
-  "shoulder_turn_deg": {"low": 80, "high": 100, "en": "shoulder turn", "de": "Schulterdrehung", "unit": "degrees"},
-  "hip_turn_deg": {"low": 35, "high": 50, "en": "hip turn", "de": "Hüftdrehung", "unit": "degrees"},
-  "tempo_ratio": {"low": 2.5, "high": 3.5, "en": "tempo ratio", "de": "Tempoverhältnis", "unit": "to 1"},
-  "clubhead_speed_mph": {"low": 85, "high": 105, "en": "clubhead speed", "de": "Schlägerkopfgeschwindigkeit", "unit": "mph"}
+  "shoulder_turn_deg": {"low": 80, "high": 100, "en": "shoulder turn", "de": "Schulterdrehung", "unit": "degrees", "meaning": "how far the shoulders have rotated at the top of the backswing"},
+  "hip_turn_deg": {"low": 35, "high": 50, "en": "hip turn", "de": "Hüftdrehung", "unit": "degrees", "meaning": "how far the hips have rotated at the top of the backswing"},
+  "tempo_ratio": {"low": 2.5, "high": 3.5, "en": "tempo ratio", "de": "Tempoverhältnis", "unit": "to 1", "meaning": "backswing time divided by downswing time"},
+  "clubhead_speed_mph": {"low": 85, "high": 105, "en": "clubhead speed", "de": "Schlägerkopfgeschwindigkeit", "unit": "mph", "meaning": "speed of the clubhead at impact"}
 }

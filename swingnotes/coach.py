@@ -29,6 +29,8 @@ Rules:
 - Write exactly one point for each finding, using its metric and direction.
 - Each advice is one or two plain sentences in {language}.
 - Only use numbers from that finding. Never add other numbers, reps or percentages.
+- If a value is too high, aim for the high limit. If it is too low, aim for the low limit.
+  Never suggest any other target.
 - Do not mention injuries or medical topics."""
 
 
@@ -38,6 +40,7 @@ def build_messages(issues: list[dict], lang: str) -> list[dict]:
             "metric": i["metric"],
             "name": RANGES[i["metric"]][lang],
             "unit": RANGES[i["metric"]]["unit"],
+            "meaning": RANGES[i["metric"]]["meaning"],
             **{k: i[k] for k in ("direction", "value", "low", "high")},
         }
         for i in issues
