@@ -86,4 +86,3 @@ python show_notes.py data/final_en.json
 - `evaluate.py`, `rescore.py`, `show_notes.py`: testing tools
 - `data/`: synthetic swings and saved results for every version
 
-Built with help from Claude.
