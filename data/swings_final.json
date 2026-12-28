@@ -1,0 +1,362 @@
+[
+  {
+    "id": 1,
+    "swing": {
+      "shoulder_turn_deg": 82.2,
+      "hip_turn_deg": 42.0,
+      "tempo_ratio": 2.5,
+      "clubhead_speed_mph": 91.4
+    },
+    "expected": {}
+  },
+  {
+    "id": 2,
+    "swing": {
+      "shoulder_turn_deg": 88.1,
+      "hip_turn_deg": 48.6,
+      "tempo_ratio": 2.7,
+      "clubhead_speed_mph": 88.6
+    },
+    "expected": {}
+  },
+  {
+    "id": 3,
+    "swing": {
+      "shoulder_turn_deg": 91.9,
+      "hip_turn_deg": 39.2,
+      "tempo_ratio": 3.2,
+      "clubhead_speed_mph": 86.5
+    },
+    "expected": {}
+  },
+  {
+    "id": 4,
+    "swing": {
+      "shoulder_turn_deg": 93.2,
+      "hip_turn_deg": 39.5,
+      "tempo_ratio": 2.8,
+      "clubhead_speed_mph": 100.0
+    },
+    "expected": {}
+  },
+  {
+    "id": 5,
+    "swing": {
+      "shoulder_turn_deg": 98.7,
+      "hip_turn_deg": 47.9,
+      "tempo_ratio": 2.9,
+      "clubhead_speed_mph": 89.6
+    },
+    "expected": {}
+  },
+  {
+    "id": 6,
+    "swing": {
+      "shoulder_turn_deg": 94.7,
+      "hip_turn_deg": 40.1,
+      "tempo_ratio": 2.8,
+      "clubhead_speed_mph": 89.4
+    },
+    "expected": {}
+  },
+  {
+    "id": 7,
+    "swing": {
+      "shoulder_turn_deg": 89.1,
+      "hip_turn_deg": 37.5,
+      "tempo_ratio": 1.9,
+      "clubhead_speed_mph": 92.5
+    },
+    "expected": {
+      "tempo_ratio": "too_low"
+    }
+  },
+  {
+    "id": 8,
+    "swing": {
+      "shoulder_turn_deg": 95.4,
+      "hip_turn_deg": 48.2,
+      "tempo_ratio": 3.4,
+      "clubhead_speed_mph": 77.9
+    },
+    "expected": {
+      "clubhead_speed_mph": "too_low"
+    }
+  },
+  {
+    "id": 9,
+    "swing": {
+      "shoulder_turn_deg": 85.5,
+      "hip_turn_deg": 29.5,
+      "tempo_ratio": 2.9,
+      "clubhead_speed_mph": 96.4
+    },
+    "expected": {
+      "hip_turn_deg": "too_low"
+    }
+  },
+  {
+    "id": 10,
+    "swing": {
+      "shoulder_turn_deg": 81.6,
+      "hip_turn_deg": 44.7,
+      "tempo_ratio": 3.1,
+      "clubhead_speed_mph": 80.2
+    },
+    "expected": {
+      "clubhead_speed_mph": "too_low"
+    }
+  },
+  {
+    "id": 11,
+    "swing": {
+      "shoulder_turn_deg": 69.5,
+      "hip_turn_deg": 36.7,
+      "tempo_ratio": 3.1,
+      "clubhead_speed_mph": 100.2
+    },
+    "expected": {
+      "shoulder_turn_deg": "too_low"
+    }
+  },
+  {
+    "id": 12,
+    "swing": {
+      "shoulder_turn_deg": 92.2,
+      "hip_turn_deg": 40.1,
+      "tempo_ratio": 4.1,
+      "clubhead_speed_mph": 85.6
+    },
+    "expected": {
+      "tempo_ratio": "too_high"
+    }
+  },
+  {
+    "id": 13,
+    "swing": {
+      "shoulder_turn_deg": 90.0,
+      "hip_turn_deg": 47.3,
+      "tempo_ratio": 3.0,
+      "clubhead_speed_mph": 114.5
+    },
+    "expected": {
+      "clubhead_speed_mph": "too_high"
+    }
+  },
+  {
+    "id": 14,
+    "swing": {
+      "shoulder_turn_deg": 85.4,
+      "hip_turn_deg": 30.1,
+      "tempo_ratio": 3.0,
+      "clubhead_speed_mph": 100.7
+    },
+    "expected": {
+      "hip_turn_deg": "too_low"
+    }
+  },
+  {
+    "id": 15,
+    "swing": {
+      "shoulder_turn_deg": 81.9,
+      "hip_turn_deg": 36.4,
+      "tempo_ratio": 2.0,
+      "clubhead_speed_mph": 87.8
+    },
+    "expected": {
+      "tempo_ratio": "too_low"
+    }
+  },
+  {
+    "id": 16,
+    "swing": {
+      "shoulder_turn_deg": 99.7,
+      "hip_turn_deg": 61.4,
+      "tempo_ratio": 2.9,
+      "clubhead_speed_mph": 103.9
+    },
+    "expected": {
+      "hip_turn_deg": "too_high"
+    }
+  },
+  {
+    "id": 17,
+    "swing": {
+      "shoulder_turn_deg": 96.9,
+      "hip_turn_deg": 58.9,
+      "tempo_ratio": 2.5,
+      "clubhead_speed_mph": 88.9
+    },
+    "expected": {
+      "hip_turn_deg": "too_high"
+    }
+  },
+  {
+    "id": 18,
+    "swing": {
+      "shoulder_turn_deg": 97.2,
+      "hip_turn_deg": 37.3,
+      "tempo_ratio": 1.8,
+      "clubhead_speed_mph": 89.1
+    },
+    "expected": {
+      "tempo_ratio": "too_low"
+    }
+  },
+  {
+    "id": 19,
+    "swing": {
+      "shoulder_turn_deg": 106.7,
+      "hip_turn_deg": 38.8,
+      "tempo_ratio": 2.8,
+      "clubhead_speed_mph": 110.0
+    },
+    "expected": {
+      "shoulder_turn_deg": "too_high",
+      "clubhead_speed_mph": "too_high"
+    }
+  },
+  {
+    "id": 20,
+    "swing": {
+      "shoulder_turn_deg": 80.8,
+      "hip_turn_deg": 58.1,
+      "tempo_ratio": 2.5,
+      "clubhead_speed_mph": 74.6
+    },
+    "expected": {
+      "hip_turn_deg": "too_high",
+      "clubhead_speed_mph": "too_low"
+    }
+  },
+  {
+    "id": 21,
+    "swing": {
+      "shoulder_turn_deg": 93.1,
+      "hip_turn_deg": 57.8,
+      "tempo_ratio": 2.9,
+      "clubhead_speed_mph": 73.2
+    },
+    "expected": {
+      "hip_turn_deg": "too_high",
+      "clubhead_speed_mph": "too_low"
+    }
+  },
+  {
+    "id": 22,
+    "swing": {
+      "shoulder_turn_deg": 81.7,
+      "hip_turn_deg": 25.7,
+      "tempo_ratio": 3.5,
+      "clubhead_speed_mph": 72.5
+    },
+    "expected": {
+      "clubhead_speed_mph": "too_low",
+      "hip_turn_deg": "too_low"
+    }
+  },
+  {
+    "id": 23,
+    "swing": {
+      "shoulder_turn_deg": 80.3,
+      "hip_turn_deg": 53.8,
+      "tempo_ratio": 3.2,
+      "clubhead_speed_mph": 78.7
+    },
+    "expected": {
+      "hip_turn_deg": "too_high",
+      "clubhead_speed_mph": "too_low"
+    }
+  },
+  {
+    "id": 24,
+    "swing": {
+      "shoulder_turn_deg": 81.5,
+      "hip_turn_deg": 31.3,
+      "tempo_ratio": 2.7,
+      "clubhead_speed_mph": 69.8
+    },
+    "expected": {
+      "hip_turn_deg": "too_low",
+      "clubhead_speed_mph": "too_low"
+    }
+  },
+  {
+    "id": 25,
+    "swing": {
+      "shoulder_turn_deg": 97.2,
+      "hip_turn_deg": 23.3,
+      "tempo_ratio": 4.1,
+      "clubhead_speed_mph": 94.1
+    },
+    "expected": {
+      "hip_turn_deg": "too_low",
+      "tempo_ratio": "too_high"
+    }
+  },
+  {
+    "id": 26,
+    "swing": {
+      "shoulder_turn_deg": 112.7,
+      "hip_turn_deg": 49.4,
+      "tempo_ratio": 2.7,
+      "clubhead_speed_mph": 119.2
+    },
+    "expected": {
+      "clubhead_speed_mph": "too_high",
+      "shoulder_turn_deg": "too_high"
+    }
+  },
+  {
+    "id": 27,
+    "swing": {
+      "shoulder_turn_deg": 88.9,
+      "hip_turn_deg": 48.6,
+      "tempo_ratio": 3.9,
+      "clubhead_speed_mph": 79.1
+    },
+    "expected": {
+      "clubhead_speed_mph": "too_low",
+      "tempo_ratio": "too_high"
+    }
+  },
+  {
+    "id": 28,
+    "swing": {
+      "shoulder_turn_deg": 80.8,
+      "hip_turn_deg": 37.1,
+      "tempo_ratio": 2.2,
+      "clubhead_speed_mph": 75.3
+    },
+    "expected": {
+      "clubhead_speed_mph": "too_low",
+      "tempo_ratio": "too_low"
+    }
+  },
+  {
+    "id": 29,
+    "swing": {
+      "shoulder_turn_deg": 66.4,
+      "hip_turn_deg": 48.6,
+      "tempo_ratio": 2.1,
+      "clubhead_speed_mph": 97.8
+    },
+    "expected": {
+      "shoulder_turn_deg": "too_low",
+      "tempo_ratio": "too_low"
+    }
+  },
+  {
+    "id": 30,
+    "swing": {
+      "shoulder_turn_deg": 92.8,
+      "hip_turn_deg": 59.9,
+      "tempo_ratio": 3.1,
+      "clubhead_speed_mph": 76.6
+    },
+    "expected": {
+      "hip_turn_deg": "too_high",
+      "clubhead_speed_mph": "too_low"
+    }
+  }
+]

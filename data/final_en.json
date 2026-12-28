@@ -1,0 +1,1918 @@
+{
+  "llama3.2:3b": {
+    "model_calls": 24,
+    "passed_guard": 23,
+    "pass_rate": 0.958,
+    "problems": {
+      "wrong_advice": 1
+    },
+    "median_seconds": 1.27,
+    "slowest_seconds": 1.97,
+    "results": [
+      {
+        "id": 1,
+        "issues": [],
+        "model": "llama3.2:3b",
+        "source": "none",
+        "problems": [],
+        "seconds": 0.0,
+        "note": {
+          "points": []
+        }
+      },
+      {
+        "id": 2,
+        "issues": [],
+        "model": "llama3.2:3b",
+        "source": "none",
+        "problems": [],
+        "seconds": 0.0,
+        "note": {
+          "points": []
+        }
+      },
+      {
+        "id": 3,
+        "issues": [],
+        "model": "llama3.2:3b",
+        "source": "none",
+        "problems": [],
+        "seconds": 0.0,
+        "note": {
+          "points": []
+        }
+      },
+      {
+        "id": 4,
+        "issues": [],
+        "model": "llama3.2:3b",
+        "source": "none",
+        "problems": [],
+        "seconds": 0.0,
+        "note": {
+          "points": []
+        }
+      },
+      {
+        "id": 5,
+        "issues": [],
+        "model": "llama3.2:3b",
+        "source": "none",
+        "problems": [],
+        "seconds": 0.0,
+        "note": {
+          "points": []
+        }
+      },
+      {
+        "id": 6,
+        "issues": [],
+        "model": "llama3.2:3b",
+        "source": "none",
+        "problems": [],
+        "seconds": 0.0,
+        "note": {
+          "points": []
+        }
+      },
+      {
+        "id": 7,
+        "issues": [
+          {
+            "metric": "tempo_ratio",
+            "direction": "too_low",
+            "value": 1.9,
+            "low": 2.5,
+            "high": 3.5,
+            "target": 2.5,
+            "gap": 0.6,
+            "severity": 0.6
+          }
+        ],
+        "model": "llama3.2:3b",
+        "source": "model",
+        "problems": [],
+        "seconds": 0.9,
+        "note": {
+          "points": [
+            {
+              "metric": "tempo_ratio",
+              "direction": "too_low",
+              "advice": "Slow down your backswing, aiming for a tempo ratio of 2.5 to 1. Take a little more time to start your backswing."
+            }
+          ]
+        },
+        "raw": "{\"points\": [{\"metric\": \"tempo_ratio\", \"direction\": \"too_low\", \"advice\": \"Slow down your backswing, aiming for a tempo ratio of 2.5 to 1. Take a little more time to start your backswing.\"}]}"
+      },
+      {
+        "id": 8,
+        "issues": [
+          {
+            "metric": "clubhead_speed_mph",
+            "direction": "too_low",
+            "value": 77.9,
+            "low": 85,
+            "high": 105,
+            "target": 85,
+            "gap": 7.1,
+            "severity": 0.355
+          }
+        ],
+        "model": "llama3.2:3b",
+        "source": "model",
+        "problems": [],
+        "seconds": 0.85,
+        "note": {
+          "points": [
+            {
+              "metric": "clubhead_speed_mph",
+              "direction": "too_low",
+              "advice": "Your clubhead speed is 77.9 mph, so aim for 85 mph. Focus on generating more power in your swing."
+            }
+          ]
+        },
+        "raw": "{\"points\": [{\"metric\": \"clubhead_speed_mph\", \"direction\": \"too_low\", \"advice\": \"Your clubhead speed is 77.9 mph, so aim for 85 mph. Focus on generating more power in your swing.\"}]}"
+      },
+      {
+        "id": 9,
+        "issues": [
+          {
+            "metric": "hip_turn_deg",
+            "direction": "too_low",
+            "value": 29.5,
+            "low": 35,
+            "high": 50,
+            "target": 35,
+            "gap": 5.5,
+            "severity": 0.367
+          }
+        ],
+        "model": "llama3.2:3b",
+        "source": "model",
+        "problems": [],
+        "seconds": 0.89,
+        "note": {
+          "points": [
+            {
+              "metric": "hip_turn_deg",
+              "direction": "too_low",
+              "advice": "Your hip turn is 29.5 degrees, so increase it to 35 degrees. Rotate your hips a bit further as you swing back."
+            }
+          ]
+        },
+        "raw": "{\"points\": [{\"metric\": \"hip_turn_deg\", \"direction\": \"too_low\", \"advice\": \"Your hip turn is 29.5 degrees, so increase it to 35 degrees. Rotate your hips a bit further as you swing back.\"}]}"
+      },
+      {
+        "id": 10,
+        "issues": [
+          {
+            "metric": "clubhead_speed_mph",
+            "direction": "too_low",
+            "value": 80.2,
+            "low": 85,
+            "high": 105,
+            "target": 85,
+            "gap": 4.8,
+            "severity": 0.24
+          }
+        ],
+        "model": "llama3.2:3b",
+        "source": "model",
+        "problems": [],
+        "seconds": 0.86,
+        "note": {
+          "points": [
+            {
+              "metric": "clubhead_speed_mph",
+              "direction": "too_low",
+              "advice": "Your clubhead speed is 80.2 mph, so aim for 85 mph. Focus on generating more power in your swing."
+            }
+          ]
+        },
+        "raw": "{\"points\": [{\"metric\": \"clubhead_speed_mph\", \"direction\": \"too_low\", \"advice\": \"Your clubhead speed is 80.2 mph, so aim for 85 mph. Focus on generating more power in your swing.\"}]}"
+      },
+      {
+        "id": 11,
+        "issues": [
+          {
+            "metric": "shoulder_turn_deg",
+            "direction": "too_low",
+            "value": 69.5,
+            "low": 80,
+            "high": 100,
+            "target": 80,
+            "gap": 10.5,
+            "severity": 0.525
+          }
+        ],
+        "model": "llama3.2:3b",
+        "source": "model",
+        "problems": [],
+        "seconds": 0.91,
+        "note": {
+          "points": [
+            {
+              "metric": "shoulder_turn_deg",
+              "direction": "too_low",
+              "advice": "Your shoulder turn is 69.5 degrees, so increase it to 80 degrees. Rotate your shoulders a bit more as you swing back."
+            }
+          ]
+        },
+        "raw": "{\"points\": [{\"metric\": \"shoulder_turn_deg\", \"direction\": \"too_low\", \"advice\": \"Your shoulder turn is 69.5 degrees, so increase it to 80 degrees. Rotate your shoulders a bit more as you swing back.\"}]}"
+      },
+      {
+        "id": 12,
+        "issues": [
+          {
+            "metric": "tempo_ratio",
+            "direction": "too_high",
+            "value": 4.1,
+            "low": 2.5,
+            "high": 3.5,
+            "target": 3.5,
+            "gap": 0.6,
+            "severity": 0.6
+          }
+        ],
+        "model": "llama3.2:3b",
+        "source": "model",
+        "problems": [],
+        "seconds": 0.81,
+        "note": {
+          "points": [
+            {
+              "metric": "tempo_ratio",
+              "direction": "too_high",
+              "advice": "Slow down your tempo, aiming for a 3.5 to 1 ratio, faster backswing and slower downswing."
+            }
+          ]
+        },
+        "raw": "{\"points\": [{\"metric\": \"tempo_ratio\", \"direction\": \"too_high\", \"advice\": \"Slow down your tempo, aiming for a 3.5 to 1 ratio, faster backswing and slower downswing.\"}]}"
+      },
+      {
+        "id": 13,
+        "issues": [
+          {
+            "metric": "clubhead_speed_mph",
+            "direction": "too_high",
+            "value": 114.5,
+            "low": 85,
+            "high": 105,
+            "target": 105,
+            "gap": 9.5,
+            "severity": 0.475
+          }
+        ],
+        "model": "llama3.2:3b",
+        "source": "model",
+        "problems": [],
+        "seconds": 0.76,
+        "note": {
+          "points": [
+            {
+              "metric": "clubhead_speed_mph",
+              "direction": "too_high",
+              "advice": "Slow down your clubhead speed, aiming for 105 mph. Take a little less clubhead speed at impact."
+            }
+          ]
+        },
+        "raw": "{\"points\": [{\"metric\": \"clubhead_speed_mph\", \"direction\": \"too_high\", \"advice\": \"Slow down your clubhead speed, aiming for 105 mph. Take a little less clubhead speed at impact.\"}]}"
+      },
+      {
+        "id": 14,
+        "issues": [
+          {
+            "metric": "hip_turn_deg",
+            "direction": "too_low",
+            "value": 30.1,
+            "low": 35,
+            "high": 50,
+            "target": 35,
+            "gap": 4.9,
+            "severity": 0.327
+          }
+        ],
+        "model": "llama3.2:3b",
+        "source": "model",
+        "problems": [],
+        "seconds": 0.9,
+        "note": {
+          "points": [
+            {
+              "metric": "hip_turn_deg",
+              "direction": "too_low",
+              "advice": "Your hip turn is 30.1 degrees, so increase it to 35 degrees. Rotate your hips a bit further as you swing back."
+            }
+          ]
+        },
+        "raw": "{\"points\": [{\"metric\": \"hip_turn_deg\", \"direction\": \"too_low\", \"advice\": \"Your hip turn is 30.1 degrees, so increase it to 35 degrees. Rotate your hips a bit further as you swing back.\"}]}"
+      },
+      {
+        "id": 15,
+        "issues": [
+          {
+            "metric": "tempo_ratio",
+            "direction": "too_low",
+            "value": 2.0,
+            "low": 2.5,
+            "high": 3.5,
+            "target": 2.5,
+            "gap": 0.5,
+            "severity": 0.5
+          }
+        ],
+        "model": "llama3.2:3b",
+        "source": "model",
+        "problems": [],
+        "seconds": 0.94,
+        "note": {
+          "points": [
+            {
+              "metric": "tempo_ratio",
+              "direction": "too_low",
+              "advice": "Slow down your tempo, aiming for a 2.5 to 1 ratio, which means the backswing takes a bit longer than the downswing."
+            }
+          ]
+        },
+        "raw": "{\"points\": [{\"metric\": \"tempo_ratio\", \"direction\": \"too_low\", \"advice\": \"Slow down your tempo, aiming for a 2.5 to 1 ratio, which means the backswing takes a bit longer than the downswing.\"}]}"
+      },
+      {
+        "id": 16,
+        "issues": [
+          {
+            "metric": "hip_turn_deg",
+            "direction": "too_high",
+            "value": 61.4,
+            "low": 35,
+            "high": 50,
+            "target": 50,
+            "gap": 11.4,
+            "severity": 0.76
+          }
+        ],
+        "model": "llama3.2:3b",
+        "source": "model",
+        "problems": [],
+        "seconds": 0.87,
+        "note": {
+          "points": [
+            {
+              "metric": "hip_turn_deg",
+              "direction": "too_high",
+              "advice": "Your hip turn is 61.4 degrees, so reduce it to 50 degrees. Keep your hips more upright as you swing back."
+            }
+          ]
+        },
+        "raw": "{\"points\": [{\"metric\": \"hip_turn_deg\", \"direction\": \"too_high\", \"advice\": \"Your hip turn is 61.4 degrees, so reduce it to 50 degrees. Keep your hips more upright as you swing back.\"}]}"
+      },
+      {
+        "id": 17,
+        "issues": [
+          {
+            "metric": "hip_turn_deg",
+            "direction": "too_high",
+            "value": 58.9,
+            "low": 35,
+            "high": 50,
+            "target": 50,
+            "gap": 8.9,
+            "severity": 0.593
+          }
+        ],
+        "model": "llama3.2:3b",
+        "source": "model",
+        "problems": [],
+        "seconds": 0.82,
+        "note": {
+          "points": [
+            {
+              "metric": "hip_turn_deg",
+              "direction": "too_high",
+              "advice": "Your hip turn is 58.9 degrees, so reduce it to 50 degrees. Keep your hips more upright as you swing back."
+            }
+          ]
+        },
+        "raw": "{\"points\": [{\"metric\": \"hip_turn_deg\", \"direction\": \"too_high\", \"advice\": \"Your hip turn is 58.9 degrees, so reduce it to 50 degrees. Keep your hips more upright as you swing back.\"}]}"
+      },
+      {
+        "id": 18,
+        "issues": [
+          {
+            "metric": "tempo_ratio",
+            "direction": "too_low",
+            "value": 1.8,
+            "low": 2.5,
+            "high": 3.5,
+            "target": 2.5,
+            "gap": 0.7,
+            "severity": 0.7
+          }
+        ],
+        "model": "llama3.2:3b",
+        "source": "model",
+        "problems": [],
+        "seconds": 0.94,
+        "note": {
+          "points": [
+            {
+              "metric": "tempo_ratio",
+              "direction": "too_low",
+              "advice": "Slow down your backswing, aiming for a tempo ratio of 2.5 to 1. Take a little more time to start your backswing."
+            }
+          ]
+        },
+        "raw": "{\"points\": [{\"metric\": \"tempo_ratio\", \"direction\": \"too_low\", \"advice\": \"Slow down your backswing, aiming for a tempo ratio of 2.5 to 1. Take a little more time to start your backswing.\"}]}"
+      },
+      {
+        "id": 19,
+        "issues": [
+          {
+            "metric": "shoulder_turn_deg",
+            "direction": "too_high",
+            "value": 106.7,
+            "low": 80,
+            "high": 100,
+            "target": 100,
+            "gap": 6.7,
+            "severity": 0.335
+          },
+          {
+            "metric": "clubhead_speed_mph",
+            "direction": "too_high",
+            "value": 110.0,
+            "low": 85,
+            "high": 105,
+            "target": 105,
+            "gap": 5.0,
+            "severity": 0.25
+          }
+        ],
+        "model": "llama3.2:3b",
+        "source": "model",
+        "problems": [],
+        "seconds": 1.61,
+        "note": {
+          "points": [
+            {
+              "metric": "shoulder_turn_deg",
+              "direction": "too_high",
+              "advice": "Your shoulder turn is 106.7 degrees, so reduce it to 100 degrees. Keep your shoulders more aligned with your target."
+            },
+            {
+              "metric": "clubhead_speed_mph",
+              "direction": "too_high",
+              "advice": "Slow down your clubhead speed, aiming for 105 mph. Take a little less clubhead speed at impact."
+            }
+          ]
+        },
+        "raw": "{\"points\": [{\"metric\": \"shoulder_turn_deg\", \"direction\": \"too_high\", \"advice\": \"Your shoulder turn is 106.7 degrees, so reduce it to 100 degrees. Keep your shoulders more aligned with your target.\"}, {\"metric\": \"clubhead_speed_mph\", \"direction\": \"too_high\", \"advice\": \"Slow down your clubhead speed, aiming for 105 mph. Take a little less clubhead speed at impact.\"}]}"
+      },
+      {
+        "id": 20,
+        "issues": [
+          {
+            "metric": "hip_turn_deg",
+            "direction": "too_high",
+            "value": 58.1,
+            "low": 35,
+            "high": 50,
+            "target": 50,
+            "gap": 8.1,
+            "severity": 0.54
+          },
+          {
+            "metric": "clubhead_speed_mph",
+            "direction": "too_low",
+            "value": 74.6,
+            "low": 85,
+            "high": 105,
+            "target": 85,
+            "gap": 10.4,
+            "severity": 0.52
+          }
+        ],
+        "model": "llama3.2:3b",
+        "source": "model",
+        "problems": [],
+        "seconds": 1.77,
+        "note": {
+          "points": [
+            {
+              "metric": "hip_turn_deg",
+              "direction": "too_high",
+              "advice": "Your hip turn is 58.1 degrees, so reduce it to 50 degrees. Keep your hips more upright as you swing back."
+            },
+            {
+              "metric": "clubhead_speed_mph",
+              "direction": "too_low",
+              "advice": "Your clubhead speed is 74.6 mph, so aim for 85 mph. Focus on generating more power and speed in your swing."
+            }
+          ]
+        },
+        "raw": "{\"points\": [{\"metric\": \"hip_turn_deg\", \"direction\": \"too_high\", \"advice\": \"Your hip turn is 58.1 degrees, so reduce it to 50 degrees. Keep your hips more upright as you swing back.\"}, {\"metric\": \"clubhead_speed_mph\", \"direction\": \"too_low\", \"advice\": \"Your clubhead speed is 74.6 mph, so aim for 85 mph. Focus on generating more power and speed in your swing.\"}]}"
+      },
+      {
+        "id": 21,
+        "issues": [
+          {
+            "metric": "clubhead_speed_mph",
+            "direction": "too_low",
+            "value": 73.2,
+            "low": 85,
+            "high": 105,
+            "target": 85,
+            "gap": 11.8,
+            "severity": 0.59
+          },
+          {
+            "metric": "hip_turn_deg",
+            "direction": "too_high",
+            "value": 57.8,
+            "low": 35,
+            "high": 50,
+            "target": 50,
+            "gap": 7.8,
+            "severity": 0.52
+          }
+        ],
+        "model": "llama3.2:3b",
+        "source": "model",
+        "problems": [],
+        "seconds": 1.71,
+        "note": {
+          "points": [
+            {
+              "metric": "clubhead_speed_mph",
+              "direction": "too_low",
+              "advice": "Your clubhead speed is 73.2 mph, so aim for 85 mph. Focus on generating more power and speed in your swing."
+            },
+            {
+              "metric": "hip_turn_deg",
+              "direction": "too_high",
+              "advice": "Your hip turn is 57.8 degrees, so reduce it to 50 degrees. Keep your hips more upright as you swing back."
+            }
+          ]
+        },
+        "raw": "{\"points\": [{\"metric\": \"clubhead_speed_mph\", \"direction\": \"too_low\", \"advice\": \"Your clubhead speed is 73.2 mph, so aim for 85 mph. Focus on generating more power and speed in your swing.\"}, {\"metric\": \"hip_turn_deg\", \"direction\": \"too_high\", \"advice\": \"Your hip turn is 57.8 degrees, so reduce it to 50 degrees. Keep your hips more upright as you swing back.\"}]}"
+      },
+      {
+        "id": 22,
+        "issues": [
+          {
+            "metric": "clubhead_speed_mph",
+            "direction": "too_low",
+            "value": 72.5,
+            "low": 85,
+            "high": 105,
+            "target": 85,
+            "gap": 12.5,
+            "severity": 0.625
+          },
+          {
+            "metric": "hip_turn_deg",
+            "direction": "too_low",
+            "value": 25.7,
+            "low": 35,
+            "high": 50,
+            "target": 35,
+            "gap": 9.3,
+            "severity": 0.62
+          }
+        ],
+        "model": "llama3.2:3b",
+        "source": "model",
+        "problems": [],
+        "seconds": 1.79,
+        "note": {
+          "points": [
+            {
+              "metric": "clubhead_speed_mph",
+              "direction": "too_low",
+              "advice": "Your clubhead speed is 72.5 mph, so aim for 85 mph. Focus on generating more power and speed in your swing."
+            },
+            {
+              "metric": "hip_turn_deg",
+              "direction": "too_low",
+              "advice": "Your hip turn is 25.7 degrees, so increase it to 35 degrees. Rotate your hips a bit more as you swing back."
+            }
+          ]
+        },
+        "raw": "{\"points\": [{\"metric\": \"clubhead_speed_mph\", \"direction\": \"too_low\", \"advice\": \"Your clubhead speed is 72.5 mph, so aim for 85 mph. Focus on generating more power and speed in your swing.\"}, {\"metric\": \"hip_turn_deg\", \"direction\": \"too_low\", \"advice\": \"Your hip turn is 25.7 degrees, so increase it to 35 degrees. Rotate your hips a bit more as you swing back.\"}]}"
+      },
+      {
+        "id": 23,
+        "issues": [
+          {
+            "metric": "clubhead_speed_mph",
+            "direction": "too_low",
+            "value": 78.7,
+            "low": 85,
+            "high": 105,
+            "target": 85,
+            "gap": 6.3,
+            "severity": 0.315
+          },
+          {
+            "metric": "hip_turn_deg",
+            "direction": "too_high",
+            "value": 53.8,
+            "low": 35,
+            "high": 50,
+            "target": 50,
+            "gap": 3.8,
+            "severity": 0.253
+          }
+        ],
+        "model": "llama3.2:3b",
+        "source": "model",
+        "problems": [],
+        "seconds": 1.72,
+        "note": {
+          "points": [
+            {
+              "metric": "clubhead_speed_mph",
+              "direction": "too_low",
+              "advice": "Your clubhead speed is 78.7 mph, so aim for 85 mph. Focus on generating more power in your swing."
+            },
+            {
+              "metric": "hip_turn_deg",
+              "direction": "too_high",
+              "advice": "Your hip turn is 53.8 degrees, so reduce it to 50 degrees. Keep your hips more upright as you swing back."
+            }
+          ]
+        },
+        "raw": "{\"points\": [{\"metric\": \"clubhead_speed_mph\", \"direction\": \"too_low\", \"advice\": \"Your clubhead speed is 78.7 mph, so aim for 85 mph. Focus on generating more power in your swing.\"}, {\"metric\": \"hip_turn_deg\", \"direction\": \"too_high\", \"advice\": \"Your hip turn is 53.8 degrees, so reduce it to 50 degrees. Keep your hips more upright as you swing back.\"}]}"
+      },
+      {
+        "id": 24,
+        "issues": [
+          {
+            "metric": "clubhead_speed_mph",
+            "direction": "too_low",
+            "value": 69.8,
+            "low": 85,
+            "high": 105,
+            "target": 85,
+            "gap": 15.2,
+            "severity": 0.76
+          },
+          {
+            "metric": "hip_turn_deg",
+            "direction": "too_low",
+            "value": 31.3,
+            "low": 35,
+            "high": 50,
+            "target": 35,
+            "gap": 3.7,
+            "severity": 0.247
+          }
+        ],
+        "model": "llama3.2:3b",
+        "source": "model",
+        "problems": [],
+        "seconds": 1.8,
+        "note": {
+          "points": [
+            {
+              "metric": "clubhead_speed_mph",
+              "direction": "too_low",
+              "advice": "Your clubhead speed is 69.8 mph, so aim for 85 mph. Focus on generating more power and speed in your swing."
+            },
+            {
+              "metric": "hip_turn_deg",
+              "direction": "too_low",
+              "advice": "Your hip turn is 31.3 degrees, so increase it to 35 degrees. Rotate your hips a bit further as you swing back."
+            }
+          ]
+        },
+        "raw": "{\"points\": [{\"metric\": \"clubhead_speed_mph\", \"direction\": \"too_low\", \"advice\": \"Your clubhead speed is 69.8 mph, so aim for 85 mph. Focus on generating more power and speed in your swing.\"}, {\"metric\": \"hip_turn_deg\", \"direction\": \"too_low\", \"advice\": \"Your hip turn is 31.3 degrees, so increase it to 35 degrees. Rotate your hips a bit further as you swing back.\"}]}"
+      },
+      {
+        "id": 25,
+        "issues": [
+          {
+            "metric": "hip_turn_deg",
+            "direction": "too_low",
+            "value": 23.3,
+            "low": 35,
+            "high": 50,
+            "target": 35,
+            "gap": 11.7,
+            "severity": 0.78
+          },
+          {
+            "metric": "tempo_ratio",
+            "direction": "too_high",
+            "value": 4.1,
+            "low": 2.5,
+            "high": 3.5,
+            "target": 3.5,
+            "gap": 0.6,
+            "severity": 0.6
+          }
+        ],
+        "model": "llama3.2:3b",
+        "source": "model",
+        "problems": [],
+        "seconds": 1.67,
+        "note": {
+          "points": [
+            {
+              "metric": "hip_turn_deg",
+              "direction": "too_low",
+              "advice": "Your hip turn is 23.3 degrees, so increase it to 35 degrees. Rotate your hips a bit more as you swing back."
+            },
+            {
+              "metric": "tempo_ratio",
+              "direction": "too_high",
+              "advice": "Slow down your tempo, aiming for a 3.5 to 1 ratio, faster backswing and slower downswing."
+            }
+          ]
+        },
+        "raw": "{\"points\": [{\"metric\": \"hip_turn_deg\", \"direction\": \"too_low\", \"advice\": \"Your hip turn is 23.3 degrees, so increase it to 35 degrees. Rotate your hips a bit more as you swing back.\"}, {\"metric\": \"tempo_ratio\", \"direction\": \"too_high\", \"advice\": \"Slow down your tempo, aiming for a 3.5 to 1 ratio, faster backswing and slower downswing.\"}]}"
+      },
+      {
+        "id": 26,
+        "issues": [
+          {
+            "metric": "clubhead_speed_mph",
+            "direction": "too_high",
+            "value": 119.2,
+            "low": 85,
+            "high": 105,
+            "target": 105,
+            "gap": 14.2,
+            "severity": 0.71
+          },
+          {
+            "metric": "shoulder_turn_deg",
+            "direction": "too_high",
+            "value": 112.7,
+            "low": 80,
+            "high": 100,
+            "target": 100,
+            "gap": 12.7,
+            "severity": 0.635
+          }
+        ],
+        "model": "llama3.2:3b",
+        "source": "model",
+        "problems": [],
+        "seconds": 1.62,
+        "note": {
+          "points": [
+            {
+              "metric": "clubhead_speed_mph",
+              "direction": "too_high",
+              "advice": "Slow down your clubhead speed, aiming for 105 mph. Take a little less clubhead speed at impact."
+            },
+            {
+              "metric": "shoulder_turn_deg",
+              "direction": "too_high",
+              "advice": "Your shoulder turn is 112.7 degrees, so reduce it to 100 degrees. Keep your shoulders more aligned with your target."
+            }
+          ]
+        },
+        "raw": "{\"points\": [{\"metric\": \"clubhead_speed_mph\", \"direction\": \"too_high\", \"advice\": \"Slow down your clubhead speed, aiming for 105 mph. Take a little less clubhead speed at impact.\"}, {\"metric\": \"shoulder_turn_deg\", \"direction\": \"too_high\", \"advice\": \"Your shoulder turn is 112.7 degrees, so reduce it to 100 degrees. Keep your shoulders more aligned with your target.\"}]}"
+      },
+      {
+        "id": 27,
+        "issues": [
+          {
+            "metric": "tempo_ratio",
+            "direction": "too_high",
+            "value": 3.9,
+            "low": 2.5,
+            "high": 3.5,
+            "target": 3.5,
+            "gap": 0.4,
+            "severity": 0.4
+          },
+          {
+            "metric": "clubhead_speed_mph",
+            "direction": "too_low",
+            "value": 79.1,
+            "low": 85,
+            "high": 105,
+            "target": 85,
+            "gap": 5.9,
+            "severity": 0.295
+          }
+        ],
+        "model": "llama3.2:3b",
+        "source": "template",
+        "problems": [
+          "wrong_advice"
+        ],
+        "seconds": 1.97,
+        "note": {
+          "points": [
+            {
+              "metric": "tempo_ratio",
+              "direction": "too_high",
+              "advice": "Your tempo ratio is 3.9, above the target range of 2.5 to 3.5."
+            },
+            {
+              "metric": "clubhead_speed_mph",
+              "direction": "too_low",
+              "advice": "Your clubhead speed is 79.1, below the target range of 85 to 105."
+            }
+          ]
+        },
+        "raw": "{\"points\": [{\"metric\": \"tempo_ratio\", \"direction\": \"too_high\", \"advice\": \"Slow down your tempo, aiming for a 3.5 to 1 ratio, rather than 3.9 to 1. Take a little more time to slow down your backswing.\"}, {\"metric\": \"clubhead_speed_mph\", \"direction\": \"too_low\", \"advice\": \"Your clubhead speed is 79.1 mph, so aim for 85 mph. Focus on generating more power in your swing.\"}]}"
+      },
+      {
+        "id": 28,
+        "issues": [
+          {
+            "metric": "clubhead_speed_mph",
+            "direction": "too_low",
+            "value": 75.3,
+            "low": 85,
+            "high": 105,
+            "target": 85,
+            "gap": 9.7,
+            "severity": 0.485
+          },
+          {
+            "metric": "tempo_ratio",
+            "direction": "too_low",
+            "value": 2.2,
+            "low": 2.5,
+            "high": 3.5,
+            "target": 2.5,
+            "gap": 0.3,
+            "severity": 0.3
+          }
+        ],
+        "model": "llama3.2:3b",
+        "source": "model",
+        "problems": [],
+        "seconds": 1.64,
+        "note": {
+          "points": [
+            {
+              "metric": "clubhead_speed_mph",
+              "direction": "too_low",
+              "advice": "Your clubhead speed is 75.3 mph, so aim for 85 mph. Focus on generating more power and speed."
+            },
+            {
+              "metric": "tempo_ratio",
+              "direction": "too_low",
+              "advice": "Slow down your backswing, aiming for a tempo ratio of 2.5 to 1, to maintain a more balanced swing."
+            }
+          ]
+        },
+        "raw": "{\"points\": [{\"metric\": \"clubhead_speed_mph\", \"direction\": \"too_low\", \"advice\": \"Your clubhead speed is 75.3 mph, so aim for 85 mph. Focus on generating more power and speed.\"}, {\"metric\": \"tempo_ratio\", \"direction\": \"too_low\", \"advice\": \"Slow down your backswing, aiming for a tempo ratio of 2.5 to 1, to maintain a more balanced swing.\"}]}"
+      },
+      {
+        "id": 29,
+        "issues": [
+          {
+            "metric": "shoulder_turn_deg",
+            "direction": "too_low",
+            "value": 66.4,
+            "low": 80,
+            "high": 100,
+            "target": 80,
+            "gap": 13.6,
+            "severity": 0.68
+          },
+          {
+            "metric": "tempo_ratio",
+            "direction": "too_low",
+            "value": 2.1,
+            "low": 2.5,
+            "high": 3.5,
+            "target": 2.5,
+            "gap": 0.4,
+            "severity": 0.4
+          }
+        ],
+        "model": "llama3.2:3b",
+        "source": "model",
+        "problems": [],
+        "seconds": 1.76,
+        "note": {
+          "points": [
+            {
+              "metric": "shoulder_turn_deg",
+              "direction": "too_low",
+              "advice": "Your shoulder turn is 66.4 degrees, so increase it to 80 degrees. Rotate your shoulders a bit more as you swing back."
+            },
+            {
+              "metric": "tempo_ratio",
+              "direction": "too_low",
+              "advice": "Slow down your backswing, aiming for a tempo ratio of 2.5 to 1, to create a more balanced swing."
+            }
+          ]
+        },
+        "raw": "{\"points\": [{\"metric\": \"shoulder_turn_deg\", \"direction\": \"too_low\", \"advice\": \"Your shoulder turn is 66.4 degrees, so increase it to 80 degrees. Rotate your shoulders a bit more as you swing back.\"}, {\"metric\": \"tempo_ratio\", \"direction\": \"too_low\", \"advice\": \"Slow down your backswing, aiming for a tempo ratio of 2.5 to 1, to create a more balanced swing.\"}]}"
+      },
+      {
+        "id": 30,
+        "issues": [
+          {
+            "metric": "hip_turn_deg",
+            "direction": "too_high",
+            "value": 59.9,
+            "low": 35,
+            "high": 50,
+            "target": 50,
+            "gap": 9.9,
+            "severity": 0.66
+          },
+          {
+            "metric": "clubhead_speed_mph",
+            "direction": "too_low",
+            "value": 76.6,
+            "low": 85,
+            "high": 105,
+            "target": 85,
+            "gap": 8.4,
+            "severity": 0.42
+          }
+        ],
+        "model": "llama3.2:3b",
+        "source": "model",
+        "problems": [],
+        "seconds": 1.71,
+        "note": {
+          "points": [
+            {
+              "metric": "hip_turn_deg",
+              "direction": "too_high",
+              "advice": "Your hip turn is 59.9 degrees, so reduce it to 50 degrees. Keep your hips more upright as you swing back."
+            },
+            {
+              "metric": "clubhead_speed_mph",
+              "direction": "too_low",
+              "advice": "Your clubhead speed is 76.6 mph, so aim for 85 mph. Focus on generating more power and speed."
+            }
+          ]
+        },
+        "raw": "{\"points\": [{\"metric\": \"hip_turn_deg\", \"direction\": \"too_high\", \"advice\": \"Your hip turn is 59.9 degrees, so reduce it to 50 degrees. Keep your hips more upright as you swing back.\"}, {\"metric\": \"clubhead_speed_mph\", \"direction\": \"too_low\", \"advice\": \"Your clubhead speed is 76.6 mph, so aim for 85 mph. Focus on generating more power and speed.\"}]}"
+      }
+    ]
+  },
+  "gemma3:4b": {
+    "model_calls": 24,
+    "passed_guard": 21,
+    "pass_rate": 0.875,
+    "problems": {
+      "wrong_advice": 3
+    },
+    "median_seconds": 2.42,
+    "slowest_seconds": 3.43,
+    "results": [
+      {
+        "id": 1,
+        "issues": [],
+        "model": "gemma3:4b",
+        "source": "none",
+        "problems": [],
+        "seconds": 0.0,
+        "note": {
+          "points": []
+        }
+      },
+      {
+        "id": 2,
+        "issues": [],
+        "model": "gemma3:4b",
+        "source": "none",
+        "problems": [],
+        "seconds": 0.0,
+        "note": {
+          "points": []
+        }
+      },
+      {
+        "id": 3,
+        "issues": [],
+        "model": "gemma3:4b",
+        "source": "none",
+        "problems": [],
+        "seconds": 0.0,
+        "note": {
+          "points": []
+        }
+      },
+      {
+        "id": 4,
+        "issues": [],
+        "model": "gemma3:4b",
+        "source": "none",
+        "problems": [],
+        "seconds": 0.0,
+        "note": {
+          "points": []
+        }
+      },
+      {
+        "id": 5,
+        "issues": [],
+        "model": "gemma3:4b",
+        "source": "none",
+        "problems": [],
+        "seconds": 0.0,
+        "note": {
+          "points": []
+        }
+      },
+      {
+        "id": 6,
+        "issues": [],
+        "model": "gemma3:4b",
+        "source": "none",
+        "problems": [],
+        "seconds": 0.0,
+        "note": {
+          "points": []
+        }
+      },
+      {
+        "id": 7,
+        "issues": [
+          {
+            "metric": "tempo_ratio",
+            "direction": "too_low",
+            "value": 1.9,
+            "low": 2.5,
+            "high": 3.5,
+            "target": 2.5,
+            "gap": 0.6,
+            "severity": 0.6
+          }
+        ],
+        "model": "gemma3:4b",
+        "source": "model",
+        "problems": [],
+        "seconds": 1.56,
+        "note": {
+          "points": [
+            {
+              "metric": "tempo_ratio",
+              "direction": "too_low",
+              "advice": "Your tempo ratio is currently 1.9 to 1, so lengthen your downswing by increasing the ratio to 2.5 to 1."
+            }
+          ]
+        },
+        "raw": "{\"points\": [{\"metric\": \"tempo_ratio\", \"direction\": \"too_low\", \"advice\": \"Your tempo ratio is currently 1.9 to 1, so lengthen your downswing by increasing the ratio to 2.5 to 1.\"}]}"
+      },
+      {
+        "id": 8,
+        "issues": [
+          {
+            "metric": "clubhead_speed_mph",
+            "direction": "too_low",
+            "value": 77.9,
+            "low": 85,
+            "high": 105,
+            "target": 85,
+            "gap": 7.1,
+            "severity": 0.355
+          }
+        ],
+        "model": "gemma3:4b",
+        "source": "model",
+        "problems": [],
+        "seconds": 1.44,
+        "note": {
+          "points": [
+            {
+              "metric": "clubhead_speed_mph",
+              "direction": "too_low",
+              "advice": "Your clubhead speed is 77.9 mph, aim for 85 mph at impact. Focus on generating more power."
+            }
+          ]
+        },
+        "raw": "{\"points\": [{\"metric\": \"clubhead_speed_mph\", \"direction\": \"too_low\", \"advice\": \"Your clubhead speed is 77.9 mph, aim for 85 mph at impact. Focus on generating more power.\"}]}"
+      },
+      {
+        "id": 9,
+        "issues": [
+          {
+            "metric": "hip_turn_deg",
+            "direction": "too_low",
+            "value": 29.5,
+            "low": 35,
+            "high": 50,
+            "target": 35,
+            "gap": 5.5,
+            "severity": 0.367
+          }
+        ],
+        "model": "gemma3:4b",
+        "source": "model",
+        "problems": [],
+        "seconds": 1.71,
+        "note": {
+          "points": [
+            {
+              "metric": "hip_turn_deg",
+              "direction": "too_low",
+              "advice": "Your hip turn at the top of the backswing is 29.5 degrees, so rotate your hips further to 35 degrees. Feel a greater turn through the movement."
+            }
+          ]
+        },
+        "raw": "{\"points\": [{\"metric\": \"hip_turn_deg\", \"direction\": \"too_low\", \"advice\": \"Your hip turn at the top of the backswing is 29.5 degrees, so rotate your hips further to 35 degrees. Feel a greater turn through the movement.\"}]}"
+      },
+      {
+        "id": 10,
+        "issues": [
+          {
+            "metric": "clubhead_speed_mph",
+            "direction": "too_low",
+            "value": 80.2,
+            "low": 85,
+            "high": 105,
+            "target": 85,
+            "gap": 4.8,
+            "severity": 0.24
+          }
+        ],
+        "model": "gemma3:4b",
+        "source": "model",
+        "problems": [],
+        "seconds": 1.45,
+        "note": {
+          "points": [
+            {
+              "metric": "clubhead_speed_mph",
+              "direction": "too_low",
+              "advice": "Your clubhead speed is 80.2 mph, aim for 85 mph at impact. Focus on generating more power."
+            }
+          ]
+        },
+        "raw": "{\"points\": [{\"metric\": \"clubhead_speed_mph\", \"direction\": \"too_low\", \"advice\": \"Your clubhead speed is 80.2 mph, aim for 85 mph at impact. Focus on generating more power.\"}]}"
+      },
+      {
+        "id": 11,
+        "issues": [
+          {
+            "metric": "shoulder_turn_deg",
+            "direction": "too_low",
+            "value": 69.5,
+            "low": 80,
+            "high": 100,
+            "target": 80,
+            "gap": 10.5,
+            "severity": 0.525
+          }
+        ],
+        "model": "gemma3:4b",
+        "source": "model",
+        "problems": [],
+        "seconds": 1.64,
+        "note": {
+          "points": [
+            {
+              "metric": "shoulder_turn_deg",
+              "direction": "too_low",
+              "advice": "Your shoulder turn is 69.5 degrees, so rotate your shoulders further to 80 degrees. Get a fuller turn at the top of your swing."
+            }
+          ]
+        },
+        "raw": "{\"points\": [{\"metric\": \"shoulder_turn_deg\", \"direction\": \"too_low\", \"advice\": \"Your shoulder turn is 69.5 degrees, so rotate your shoulders further to 80 degrees. Get a fuller turn at the top of your swing.\"}]}"
+      },
+      {
+        "id": 12,
+        "issues": [
+          {
+            "metric": "tempo_ratio",
+            "direction": "too_high",
+            "value": 4.1,
+            "low": 2.5,
+            "high": 3.5,
+            "target": 3.5,
+            "gap": 0.6,
+            "severity": 0.6
+          }
+        ],
+        "model": "gemma3:4b",
+        "source": "template",
+        "problems": [
+          "wrong_advice"
+        ],
+        "seconds": 1.66,
+        "note": {
+          "points": [
+            {
+              "metric": "tempo_ratio",
+              "direction": "too_high",
+              "advice": "Your tempo ratio is 4.1, above the target range of 2.5 to 3.5."
+            }
+          ]
+        },
+        "raw": "{\"points\": [{\"metric\": \"tempo_ratio\", \"direction\": \"too_high\", \"advice\": \"Your tempo ratio is 4.1 to 1, so aim for a ratio of 3.5 to 1. Slow down your backswing a little.\"}]}"
+      },
+      {
+        "id": 13,
+        "issues": [
+          {
+            "metric": "clubhead_speed_mph",
+            "direction": "too_high",
+            "value": 114.5,
+            "low": 85,
+            "high": 105,
+            "target": 105,
+            "gap": 9.5,
+            "severity": 0.475
+          }
+        ],
+        "model": "gemma3:4b",
+        "source": "model",
+        "problems": [],
+        "seconds": 1.58,
+        "note": {
+          "points": [
+            {
+              "metric": "clubhead_speed_mph",
+              "direction": "too_high",
+              "advice": "Your clubhead speed is 114.5 mph, so aim for 105 mph at impact. Slow down your swing a touch."
+            }
+          ]
+        },
+        "raw": "{\"points\": [{\"metric\": \"clubhead_speed_mph\", \"direction\": \"too_high\", \"advice\": \"Your clubhead speed is 114.5 mph, so aim for 105 mph at impact. Slow down your swing a touch.\"}]}"
+      },
+      {
+        "id": 14,
+        "issues": [
+          {
+            "metric": "hip_turn_deg",
+            "direction": "too_low",
+            "value": 30.1,
+            "low": 35,
+            "high": 50,
+            "target": 35,
+            "gap": 4.9,
+            "severity": 0.327
+          }
+        ],
+        "model": "gemma3:4b",
+        "source": "model",
+        "problems": [],
+        "seconds": 1.81,
+        "note": {
+          "points": [
+            {
+              "metric": "hip_turn_deg",
+              "direction": "too_low",
+              "advice": "Your hip turn at the top of the backswing is 30.1 degrees, so rotate your hips further to 35 degrees. Feel a greater turn through the movement."
+            }
+          ]
+        },
+        "raw": "{\"points\": [{\"metric\": \"hip_turn_deg\", \"direction\": \"too_low\", \"advice\": \"Your hip turn at the top of the backswing is 30.1 degrees, so rotate your hips further to 35 degrees. Feel a greater turn through the movement.\"}]}"
+      },
+      {
+        "id": 15,
+        "issues": [
+          {
+            "metric": "tempo_ratio",
+            "direction": "too_low",
+            "value": 2.0,
+            "low": 2.5,
+            "high": 3.5,
+            "target": 2.5,
+            "gap": 0.5,
+            "severity": 0.5
+          }
+        ],
+        "model": "gemma3:4b",
+        "source": "model",
+        "problems": [],
+        "seconds": 1.53,
+        "note": {
+          "points": [
+            {
+              "metric": "tempo_ratio",
+              "direction": "too_low",
+              "advice": "Your tempo ratio is currently 2.0 to 1, so lengthen your downswing by increasing it to 2.5 to 1."
+            }
+          ]
+        },
+        "raw": "{\"points\": [{\"metric\": \"tempo_ratio\", \"direction\": \"too_low\", \"advice\": \"Your tempo ratio is currently 2.0 to 1, so lengthen your downswing by increasing it to 2.5 to 1.\"}]}"
+      },
+      {
+        "id": 16,
+        "issues": [
+          {
+            "metric": "hip_turn_deg",
+            "direction": "too_high",
+            "value": 61.4,
+            "low": 35,
+            "high": 50,
+            "target": 50,
+            "gap": 11.4,
+            "severity": 0.76
+          }
+        ],
+        "model": "gemma3:4b",
+        "source": "model",
+        "problems": [],
+        "seconds": 1.5,
+        "note": {
+          "points": [
+            {
+              "metric": "hip_turn_deg",
+              "direction": "too_high",
+              "advice": "Your hip turn is 61.4 degrees, so reduce it to 50 degrees. Rotate your hips back a little less."
+            }
+          ]
+        },
+        "raw": "{\"points\": [{\"metric\": \"hip_turn_deg\", \"direction\": \"too_high\", \"advice\": \"Your hip turn is 61.4 degrees, so reduce it to 50 degrees. Rotate your hips back a little less.\"}]}"
+      },
+      {
+        "id": 17,
+        "issues": [
+          {
+            "metric": "hip_turn_deg",
+            "direction": "too_high",
+            "value": 58.9,
+            "low": 35,
+            "high": 50,
+            "target": 50,
+            "gap": 8.9,
+            "severity": 0.593
+          }
+        ],
+        "model": "gemma3:4b",
+        "source": "model",
+        "problems": [],
+        "seconds": 1.6,
+        "note": {
+          "points": [
+            {
+              "metric": "hip_turn_deg",
+              "direction": "too_high",
+              "advice": "Your hip turn is 58.9 degrees, so reduce it to 50 degrees. Keep your hips more facing the target during the backswing."
+            }
+          ]
+        },
+        "raw": "{\"points\": [{\"metric\": \"hip_turn_deg\", \"direction\": \"too_high\", \"advice\": \"Your hip turn is 58.9 degrees, so reduce it to 50 degrees. Keep your hips more facing the target during the backswing.\"}]}"
+      },
+      {
+        "id": 18,
+        "issues": [
+          {
+            "metric": "tempo_ratio",
+            "direction": "too_low",
+            "value": 1.8,
+            "low": 2.5,
+            "high": 3.5,
+            "target": 2.5,
+            "gap": 0.7,
+            "severity": 0.7
+          }
+        ],
+        "model": "gemma3:4b",
+        "source": "model",
+        "problems": [],
+        "seconds": 1.57,
+        "note": {
+          "points": [
+            {
+              "metric": "tempo_ratio",
+              "direction": "too_low",
+              "advice": "Your tempo ratio is currently 1.8 to 1, so lengthen your downswing by increasing the ratio to 2.5 to 1."
+            }
+          ]
+        },
+        "raw": "{\"points\": [{\"metric\": \"tempo_ratio\", \"direction\": \"too_low\", \"advice\": \"Your tempo ratio is currently 1.8 to 1, so lengthen your downswing by increasing the ratio to 2.5 to 1.\"}]}"
+      },
+      {
+        "id": 19,
+        "issues": [
+          {
+            "metric": "shoulder_turn_deg",
+            "direction": "too_high",
+            "value": 106.7,
+            "low": 80,
+            "high": 100,
+            "target": 100,
+            "gap": 6.7,
+            "severity": 0.335
+          },
+          {
+            "metric": "clubhead_speed_mph",
+            "direction": "too_high",
+            "value": 110.0,
+            "low": 85,
+            "high": 105,
+            "target": 105,
+            "gap": 5.0,
+            "severity": 0.25
+          }
+        ],
+        "model": "gemma3:4b",
+        "source": "model",
+        "problems": [],
+        "seconds": 3.12,
+        "note": {
+          "points": [
+            {
+              "metric": "shoulder_turn_deg",
+              "direction": "too_high",
+              "advice": "Your shoulder turn is 106.7 degrees, so reduce it to 100 degrees. Keep your shoulders a little more square at the top."
+            },
+            {
+              "metric": "clubhead_speed_mph",
+              "direction": "too_high",
+              "advice": "Your clubhead speed is 110 mph, so aim for 105 mph at impact. Slow down your swing a touch."
+            }
+          ]
+        },
+        "raw": "{\"points\": [{\"metric\": \"shoulder_turn_deg\", \"direction\": \"too_high\", \"advice\": \"Your shoulder turn is 106.7 degrees, so reduce it to 100 degrees. Keep your shoulders a little more square at the top.\"}, {\"metric\": \"clubhead_speed_mph\", \"direction\": \"too_high\", \"advice\": \"Your clubhead speed is 110 mph, so aim for 105 mph at impact. Slow down your swing a touch.\"}]}"
+      },
+      {
+        "id": 20,
+        "issues": [
+          {
+            "metric": "hip_turn_deg",
+            "direction": "too_high",
+            "value": 58.1,
+            "low": 35,
+            "high": 50,
+            "target": 50,
+            "gap": 8.1,
+            "severity": 0.54
+          },
+          {
+            "metric": "clubhead_speed_mph",
+            "direction": "too_low",
+            "value": 74.6,
+            "low": 85,
+            "high": 105,
+            "target": 85,
+            "gap": 10.4,
+            "severity": 0.52
+          }
+        ],
+        "model": "gemma3:4b",
+        "source": "model",
+        "problems": [],
+        "seconds": 3.04,
+        "note": {
+          "points": [
+            {
+              "metric": "hip_turn_deg",
+              "direction": "too_high",
+              "advice": "Your hip turn is 58.1 degrees, so reduce it to 50 degrees. Keep your hips more square through the top of your swing."
+            },
+            {
+              "metric": "clubhead_speed_mph",
+              "direction": "too_low",
+              "advice": "Your clubhead speed is 74.6 mph, aim for 85 mph at impact. Focus on generating more power."
+            }
+          ]
+        },
+        "raw": "{\"points\": [{\"metric\": \"hip_turn_deg\", \"direction\": \"too_high\", \"advice\": \"Your hip turn is 58.1 degrees, so reduce it to 50 degrees. Keep your hips more square through the top of your swing.\"}, {\"metric\": \"clubhead_speed_mph\", \"direction\": \"too_low\", \"advice\": \"Your clubhead speed is 74.6 mph, aim for 85 mph at impact. Focus on generating more power.\"}]}"
+      },
+      {
+        "id": 21,
+        "issues": [
+          {
+            "metric": "clubhead_speed_mph",
+            "direction": "too_low",
+            "value": 73.2,
+            "low": 85,
+            "high": 105,
+            "target": 85,
+            "gap": 11.8,
+            "severity": 0.59
+          },
+          {
+            "metric": "hip_turn_deg",
+            "direction": "too_high",
+            "value": 57.8,
+            "low": 35,
+            "high": 50,
+            "target": 50,
+            "gap": 7.8,
+            "severity": 0.52
+          }
+        ],
+        "model": "gemma3:4b",
+        "source": "model",
+        "problems": [],
+        "seconds": 3.08,
+        "note": {
+          "points": [
+            {
+              "metric": "clubhead_speed_mph",
+              "direction": "too_low",
+              "advice": "Your clubhead speed is 73.2 mph, aim for 85 mph at impact. Generate more power through your swing."
+            },
+            {
+              "metric": "hip_turn_deg",
+              "direction": "too_high",
+              "advice": "Your hip turn is 57.8 degrees, so reduce it to 50 degrees. Keep your hips more square through the top of your swing."
+            }
+          ]
+        },
+        "raw": "{\"points\": [{\"metric\": \"clubhead_speed_mph\", \"direction\": \"too_low\", \"advice\": \"Your clubhead speed is 73.2 mph, aim for 85 mph at impact. Generate more power through your swing.\"}, {\"metric\": \"hip_turn_deg\", \"direction\": \"too_high\", \"advice\": \"Your hip turn is 57.8 degrees, so reduce it to 50 degrees. Keep your hips more square through the top of your swing.\"}]}"
+      },
+      {
+        "id": 22,
+        "issues": [
+          {
+            "metric": "clubhead_speed_mph",
+            "direction": "too_low",
+            "value": 72.5,
+            "low": 85,
+            "high": 105,
+            "target": 85,
+            "gap": 12.5,
+            "severity": 0.625
+          },
+          {
+            "metric": "hip_turn_deg",
+            "direction": "too_low",
+            "value": 25.7,
+            "low": 35,
+            "high": 50,
+            "target": 35,
+            "gap": 9.3,
+            "severity": 0.62
+          }
+        ],
+        "model": "gemma3:4b",
+        "source": "model",
+        "problems": [],
+        "seconds": 3.28,
+        "note": {
+          "points": [
+            {
+              "metric": "clubhead_speed_mph",
+              "direction": "too_low",
+              "advice": "Your clubhead speed is 72.5 mph, so aim for 85 mph at impact. Generate more power through your swing."
+            },
+            {
+              "metric": "hip_turn_deg",
+              "direction": "too_low",
+              "advice": "Your hip turn at the top of the backswing is 25.7 degrees, so rotate your hips further to 35 degrees. Feel a greater turn through the backswing."
+            }
+          ]
+        },
+        "raw": "{\"points\": [{\"metric\": \"clubhead_speed_mph\", \"direction\": \"too_low\", \"advice\": \"Your clubhead speed is 72.5 mph, so aim for 85 mph at impact. Generate more power through your swing.\"}, {\"metric\": \"hip_turn_deg\", \"direction\": \"too_low\", \"advice\": \"Your hip turn at the top of the backswing is 25.7 degrees, so rotate your hips further to 35 degrees. Feel a greater turn through the backswing.\"}]}"
+      },
+      {
+        "id": 23,
+        "issues": [
+          {
+            "metric": "clubhead_speed_mph",
+            "direction": "too_low",
+            "value": 78.7,
+            "low": 85,
+            "high": 105,
+            "target": 85,
+            "gap": 6.3,
+            "severity": 0.315
+          },
+          {
+            "metric": "hip_turn_deg",
+            "direction": "too_high",
+            "value": 53.8,
+            "low": 35,
+            "high": 50,
+            "target": 50,
+            "gap": 3.8,
+            "severity": 0.253
+          }
+        ],
+        "model": "gemma3:4b",
+        "source": "model",
+        "problems": [],
+        "seconds": 3.08,
+        "note": {
+          "points": [
+            {
+              "metric": "clubhead_speed_mph",
+              "direction": "too_low",
+              "advice": "Your clubhead speed is 78.7 mph, aim for 85 mph at impact. Focus on generating more power."
+            },
+            {
+              "metric": "hip_turn_deg",
+              "direction": "too_high",
+              "advice": "Your hip turn is 53.8 degrees, so reduce it to 50 degrees. Keep your hips more square through the top of your swing."
+            }
+          ]
+        },
+        "raw": "{\"points\": [{\"metric\": \"clubhead_speed_mph\", \"direction\": \"too_low\", \"advice\": \"Your clubhead speed is 78.7 mph, aim for 85 mph at impact. Focus on generating more power.\"}, {\"metric\": \"hip_turn_deg\", \"direction\": \"too_high\", \"advice\": \"Your hip turn is 53.8 degrees, so reduce it to 50 degrees. Keep your hips more square through the top of your swing.\"}]}"
+      },
+      {
+        "id": 24,
+        "issues": [
+          {
+            "metric": "clubhead_speed_mph",
+            "direction": "too_low",
+            "value": 69.8,
+            "low": 85,
+            "high": 105,
+            "target": 85,
+            "gap": 15.2,
+            "severity": 0.76
+          },
+          {
+            "metric": "hip_turn_deg",
+            "direction": "too_low",
+            "value": 31.3,
+            "low": 35,
+            "high": 50,
+            "target": 35,
+            "gap": 3.7,
+            "severity": 0.247
+          }
+        ],
+        "model": "gemma3:4b",
+        "source": "model",
+        "problems": [],
+        "seconds": 3.21,
+        "note": {
+          "points": [
+            {
+              "metric": "clubhead_speed_mph",
+              "direction": "too_low",
+              "advice": "Your clubhead speed is 69.8 mph, aim for 85 mph at impact. Focus on generating more power."
+            },
+            {
+              "metric": "hip_turn_deg",
+              "direction": "too_low",
+              "advice": "Your hip turn at the top of the backswing is 31.3 degrees, so rotate your hips further to 35 degrees. Feel a greater turn through the movement."
+            }
+          ]
+        },
+        "raw": "{\"points\": [{\"metric\": \"clubhead_speed_mph\", \"direction\": \"too_low\", \"advice\": \"Your clubhead speed is 69.8 mph, aim for 85 mph at impact. Focus on generating more power.\"}, {\"metric\": \"hip_turn_deg\", \"direction\": \"too_low\", \"advice\": \"Your hip turn at the top of the backswing is 31.3 degrees, so rotate your hips further to 35 degrees. Feel a greater turn through the movement.\"}]}"
+      },
+      {
+        "id": 25,
+        "issues": [
+          {
+            "metric": "hip_turn_deg",
+            "direction": "too_low",
+            "value": 23.3,
+            "low": 35,
+            "high": 50,
+            "target": 35,
+            "gap": 11.7,
+            "severity": 0.78
+          },
+          {
+            "metric": "tempo_ratio",
+            "direction": "too_high",
+            "value": 4.1,
+            "low": 2.5,
+            "high": 3.5,
+            "target": 3.5,
+            "gap": 0.6,
+            "severity": 0.6
+          }
+        ],
+        "model": "gemma3:4b",
+        "source": "template",
+        "problems": [
+          "wrong_advice"
+        ],
+        "seconds": 3.43,
+        "note": {
+          "points": [
+            {
+              "metric": "hip_turn_deg",
+              "direction": "too_low",
+              "advice": "Your hip turn is 23.3, below the target range of 35 to 50."
+            },
+            {
+              "metric": "tempo_ratio",
+              "direction": "too_high",
+              "advice": "Your tempo ratio is 4.1, above the target range of 2.5 to 3.5."
+            }
+          ]
+        },
+        "raw": "{\"points\": [{\"metric\": \"hip_turn_deg\", \"direction\": \"too_low\", \"advice\": \"Your hip turn at the top of the backswing is 23.3 degrees, so rotate your hips further to 35 degrees. Feel a greater turn through the backswing.\"}, {\"metric\": \"tempo_ratio\", \"direction\": \"too_high\", \"advice\": \"Your tempo ratio is 4.1 to 1, so aim for a ratio of 3.5 to 1. Slow down your backswing a little.\"}]}"
+      },
+      {
+        "id": 26,
+        "issues": [
+          {
+            "metric": "clubhead_speed_mph",
+            "direction": "too_high",
+            "value": 119.2,
+            "low": 85,
+            "high": 105,
+            "target": 105,
+            "gap": 14.2,
+            "severity": 0.71
+          },
+          {
+            "metric": "shoulder_turn_deg",
+            "direction": "too_high",
+            "value": 112.7,
+            "low": 80,
+            "high": 100,
+            "target": 100,
+            "gap": 12.7,
+            "severity": 0.635
+          }
+        ],
+        "model": "gemma3:4b",
+        "source": "model",
+        "problems": [],
+        "seconds": 3.08,
+        "note": {
+          "points": [
+            {
+              "metric": "clubhead_speed_mph",
+              "direction": "too_high",
+              "advice": "Your clubhead speed is 119.2 mph, so aim for 105 mph at impact. Slow down your swing a little."
+            },
+            {
+              "metric": "shoulder_turn_deg",
+              "direction": "too_high",
+              "advice": "Your shoulder turn is 112.7 degrees, so reduce it to 100 degrees. Keep your shoulders more compact."
+            }
+          ]
+        },
+        "raw": "{\"points\": [{\"metric\": \"clubhead_speed_mph\", \"direction\": \"too_high\", \"advice\": \"Your clubhead speed is 119.2 mph, so aim for 105 mph at impact. Slow down your swing a little.\"}, {\"metric\": \"shoulder_turn_deg\", \"direction\": \"too_high\", \"advice\": \"Your shoulder turn is 112.7 degrees, so reduce it to 100 degrees. Keep your shoulders more compact.\"}]}"
+      },
+      {
+        "id": 27,
+        "issues": [
+          {
+            "metric": "tempo_ratio",
+            "direction": "too_high",
+            "value": 3.9,
+            "low": 2.5,
+            "high": 3.5,
+            "target": 3.5,
+            "gap": 0.4,
+            "severity": 0.4
+          },
+          {
+            "metric": "clubhead_speed_mph",
+            "direction": "too_low",
+            "value": 79.1,
+            "low": 85,
+            "high": 105,
+            "target": 85,
+            "gap": 5.9,
+            "severity": 0.295
+          }
+        ],
+        "model": "gemma3:4b",
+        "source": "template",
+        "problems": [
+          "wrong_advice"
+        ],
+        "seconds": 3.12,
+        "note": {
+          "points": [
+            {
+              "metric": "tempo_ratio",
+              "direction": "too_high",
+              "advice": "Your tempo ratio is 3.9, above the target range of 2.5 to 3.5."
+            },
+            {
+              "metric": "clubhead_speed_mph",
+              "direction": "too_low",
+              "advice": "Your clubhead speed is 79.1, below the target range of 85 to 105."
+            }
+          ]
+        },
+        "raw": "{\"points\": [{\"metric\": \"tempo_ratio\", \"direction\": \"too_high\", \"advice\": \"Your tempo ratio is 3.9 to 1, so aim for a ratio of 3.5 to 1. Slow down your backswing slightly.\"}, {\"metric\": \"clubhead_speed_mph\", \"direction\": \"too_low\", \"advice\": \"Your clubhead speed is 79.1 mph, aim for 85 mph at impact. Focus on generating more power.\"}]}"
+      },
+      {
+        "id": 28,
+        "issues": [
+          {
+            "metric": "clubhead_speed_mph",
+            "direction": "too_low",
+            "value": 75.3,
+            "low": 85,
+            "high": 105,
+            "target": 85,
+            "gap": 9.7,
+            "severity": 0.485
+          },
+          {
+            "metric": "tempo_ratio",
+            "direction": "too_low",
+            "value": 2.2,
+            "low": 2.5,
+            "high": 3.5,
+            "target": 2.5,
+            "gap": 0.3,
+            "severity": 0.3
+          }
+        ],
+        "model": "gemma3:4b",
+        "source": "model",
+        "problems": [],
+        "seconds": 3.14,
+        "note": {
+          "points": [
+            {
+              "metric": "clubhead_speed_mph",
+              "direction": "too_low",
+              "advice": "Your clubhead speed is 75.3 mph, aim for 85 mph at impact. Focus on generating more power."
+            },
+            {
+              "metric": "tempo_ratio",
+              "direction": "too_low",
+              "advice": "Your tempo ratio is currently 2.2 to 1, so aim for a ratio of 2.5 to 1. Speed up your downswing slightly."
+            }
+          ]
+        },
+        "raw": "{\"points\": [{\"metric\": \"clubhead_speed_mph\", \"direction\": \"too_low\", \"advice\": \"Your clubhead speed is 75.3 mph, aim for 85 mph at impact. Focus on generating more power.\"}, {\"metric\": \"tempo_ratio\", \"direction\": \"too_low\", \"advice\": \"Your tempo ratio is currently 2.2 to 1, so aim for a ratio of 2.5 to 1. Speed up your downswing slightly.\"}]}"
+      },
+      {
+        "id": 29,
+        "issues": [
+          {
+            "metric": "shoulder_turn_deg",
+            "direction": "too_low",
+            "value": 66.4,
+            "low": 80,
+            "high": 100,
+            "target": 80,
+            "gap": 13.6,
+            "severity": 0.68
+          },
+          {
+            "metric": "tempo_ratio",
+            "direction": "too_low",
+            "value": 2.1,
+            "low": 2.5,
+            "high": 3.5,
+            "target": 2.5,
+            "gap": 0.4,
+            "severity": 0.4
+          }
+        ],
+        "model": "gemma3:4b",
+        "source": "model",
+        "problems": [],
+        "seconds": 3.2,
+        "note": {
+          "points": [
+            {
+              "metric": "shoulder_turn_deg",
+              "direction": "too_low",
+              "advice": "Your shoulder turn is 66.4 degrees, so rotate your shoulders further to 80 degrees. Get a fuller turn at the top of your swing."
+            },
+            {
+              "metric": "tempo_ratio",
+              "direction": "too_low",
+              "advice": "Your tempo ratio is currently 2.1 to 1, so lengthen your downswing by increasing it to 2.5 to 1."
+            }
+          ]
+        },
+        "raw": "{\"points\": [{\"metric\": \"shoulder_turn_deg\", \"direction\": \"too_low\", \"advice\": \"Your shoulder turn is 66.4 degrees, so rotate your shoulders further to 80 degrees. Get a fuller turn at the top of your swing.\"}, {\"metric\": \"tempo_ratio\", \"direction\": \"too_low\", \"advice\": \"Your tempo ratio is currently 2.1 to 1, so lengthen your downswing by increasing it to 2.5 to 1.\"}]}"
+      },
+      {
+        "id": 30,
+        "issues": [
+          {
+            "metric": "hip_turn_deg",
+            "direction": "too_high",
+            "value": 59.9,
+            "low": 35,
+            "high": 50,
+            "target": 50,
+            "gap": 9.9,
+            "severity": 0.66
+          },
+          {
+            "metric": "clubhead_speed_mph",
+            "direction": "too_low",
+            "value": 76.6,
+            "low": 85,
+            "high": 105,
+            "target": 85,
+            "gap": 8.4,
+            "severity": 0.42
+          }
+        ],
+        "model": "gemma3:4b",
+        "source": "model",
+        "problems": [],
+        "seconds": 3.09,
+        "note": {
+          "points": [
+            {
+              "metric": "hip_turn_deg",
+              "direction": "too_high",
+              "advice": "Your hip turn is 59.9 degrees, so reduce it to 50 degrees. Keep your hips more facing the target during the backswing."
+            },
+            {
+              "metric": "clubhead_speed_mph",
+              "direction": "too_low",
+              "advice": "Your clubhead speed is 76.6 mph, aim for 85 mph at impact. Focus on generating more power."
+            }
+          ]
+        },
+        "raw": "{\"points\": [{\"metric\": \"hip_turn_deg\", \"direction\": \"too_high\", \"advice\": \"Your hip turn is 59.9 degrees, so reduce it to 50 degrees. Keep your hips more facing the target during the backswing.\"}, {\"metric\": \"clubhead_speed_mph\", \"direction\": \"too_low\", \"advice\": \"Your clubhead speed is 76.6 mph, aim for 85 mph at impact. Focus on generating more power.\"}]}"
+      }
+    ]
+  }
+}

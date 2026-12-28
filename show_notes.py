@@ -4,7 +4,7 @@ import sys
 
 report = json.load(open(sys.argv[1]))
 for model, r in report.items():
-    for source, limit in (("template", None), ("model", 8)):
+    for source, limit in (("template", None), ("model", 24)):
         rows = [x for x in r["results"] if x["source"] == source][:limit]
         print(f"\n=== {model} | {'REJECTED' if source == 'template' else 'PASSED'}")
         for x in rows:
