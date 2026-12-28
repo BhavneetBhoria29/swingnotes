@@ -45,7 +45,7 @@ Llama had no notes like that, so it is the default model.
 ## What I learned
 
 - **Read the outputs, not just the score.** My first guard rejected a good note and passed several bad ones.
-- **A prompt rule made things worse.** Telling the models which limit to aim for lowered both scores. Moving that choice into code raised them.
+- **A prompt rule wasn't enough.** Told which limit to aim for, both models still often picked the wrong one, and Gemma's score fell from 16 to 12. Moving that choice into code raised both scores.
 - **A higher score can mean worse notes.** In v4 Llama first scored 23 of 24, but "> 100" counted as a pass.
 
 ## Known limits
