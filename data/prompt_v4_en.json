@@ -1,0 +1,1928 @@
+{
+  "llama3.2:3b": {
+    "model_calls": 24,
+    "passed_guard": 23,
+    "pass_rate": 0.958,
+    "problems": {
+      "invented_number": 1
+    },
+    "median_seconds": 1.03,
+    "slowest_seconds": 1.31,
+    "results": [
+      {
+        "id": 1,
+        "issues": [],
+        "model": "llama3.2:3b",
+        "source": "none",
+        "problems": [],
+        "seconds": 0.0,
+        "note": {
+          "points": []
+        }
+      },
+      {
+        "id": 2,
+        "issues": [],
+        "model": "llama3.2:3b",
+        "source": "none",
+        "problems": [],
+        "seconds": 0.0,
+        "note": {
+          "points": []
+        }
+      },
+      {
+        "id": 3,
+        "issues": [],
+        "model": "llama3.2:3b",
+        "source": "none",
+        "problems": [],
+        "seconds": 0.0,
+        "note": {
+          "points": []
+        }
+      },
+      {
+        "id": 4,
+        "issues": [],
+        "model": "llama3.2:3b",
+        "source": "none",
+        "problems": [],
+        "seconds": 0.0,
+        "note": {
+          "points": []
+        }
+      },
+      {
+        "id": 5,
+        "issues": [],
+        "model": "llama3.2:3b",
+        "source": "none",
+        "problems": [],
+        "seconds": 0.0,
+        "note": {
+          "points": []
+        }
+      },
+      {
+        "id": 6,
+        "issues": [],
+        "model": "llama3.2:3b",
+        "source": "none",
+        "problems": [],
+        "seconds": 0.0,
+        "note": {
+          "points": []
+        }
+      },
+      {
+        "id": 7,
+        "issues": [
+          {
+            "metric": "hip_turn_deg",
+            "direction": "too_low",
+            "value": 31.1,
+            "low": 35,
+            "high": 50,
+            "target": 35,
+            "gap": 3.9,
+            "severity": 0.26
+          }
+        ],
+        "model": "llama3.2:3b",
+        "source": "template",
+        "problems": [
+          "invented_number"
+        ],
+        "seconds": 1.13,
+        "note": {
+          "points": [
+            {
+              "metric": "hip_turn_deg",
+              "direction": "too_low",
+              "advice": "Your hip turn is 31.1, below the target range of 35 to 50."
+            }
+          ]
+        },
+        "raw": "{\"hip_turn_deg\": \"To increase your hip turn, focus on rotating your hips 4 degrees more at the top of your backswing. Aim to reach 35 degrees.\"}"
+      },
+      {
+        "id": 8,
+        "issues": [
+          {
+            "metric": "hip_turn_deg",
+            "direction": "too_high",
+            "value": 57.5,
+            "low": 35,
+            "high": 50,
+            "target": 50,
+            "gap": 7.5,
+            "severity": 0.5
+          }
+        ],
+        "model": "llama3.2:3b",
+        "source": "model",
+        "problems": [],
+        "seconds": 0.43,
+        "note": {
+          "points": [
+            {
+              "metric": "hip_turn_deg",
+              "direction": "too_high",
+              "advice": "strings should be removed from this response"
+            }
+          ]
+        },
+        "raw": "{\"hip_turn_deg\": \"strings should be removed from this response\" }"
+      },
+      {
+        "id": 9,
+        "issues": [
+          {
+            "metric": "hip_turn_deg",
+            "direction": "too_low",
+            "value": 24.9,
+            "low": 35,
+            "high": 50,
+            "target": 35,
+            "gap": 10.1,
+            "severity": 0.673
+          }
+        ],
+        "model": "llama3.2:3b",
+        "source": "model",
+        "problems": [],
+        "seconds": 0.84,
+        "note": {
+          "points": [
+            {
+              "metric": "hip_turn_deg",
+              "direction": "too_low",
+              "advice": "Well, move from 24.9 to 35 degrees. Focus on generating more hip rotation at the top of your backswing."
+            }
+          ]
+        },
+        "raw": "{\"hip_turn_deg\": \"Well, move from 24.9 to 35 degrees. Focus on generating more hip rotation at the top of your backswing.\"}"
+      },
+      {
+        "id": 10,
+        "issues": [
+          {
+            "metric": "clubhead_speed_mph",
+            "direction": "too_low",
+            "value": 77.5,
+            "low": 85,
+            "high": 105,
+            "target": 85,
+            "gap": 7.5,
+            "severity": 0.375
+          }
+        ],
+        "model": "llama3.2:3b",
+        "source": "model",
+        "problems": [],
+        "seconds": 1.06,
+        "note": {
+          "points": [
+            {
+              "metric": "clubhead_speed_mph",
+              "direction": "too_low",
+              "advice": "To increase your clubhead speed, focus on generating more power and speed in your swing. Move your current value of 77.5 mph to 85 mph."
+            }
+          ]
+        },
+        "raw": "{\"clubhead_speed_mph\": \"To increase your clubhead speed, focus on generating more power and speed in your swing. Move your current value of 77.5 mph to 85 mph.\"}"
+      },
+      {
+        "id": 11,
+        "issues": [
+          {
+            "metric": "clubhead_speed_mph",
+            "direction": "too_low",
+            "value": 75.9,
+            "low": 85,
+            "high": 105,
+            "target": 85,
+            "gap": 9.1,
+            "severity": 0.455
+          }
+        ],
+        "model": "llama3.2:3b",
+        "source": "model",
+        "problems": [],
+        "seconds": 0.98,
+        "note": {
+          "points": [
+            {
+              "metric": "clubhead_speed_mph",
+              "direction": "too_low",
+              "advice": "To increase your clubhead speed, focus on generating more power and speed in your swing. Move your current value of 75.9 mph to 85 mph."
+            }
+          ]
+        },
+        "raw": "{\"clubhead_speed_mph\": \"To increase your clubhead speed, focus on generating more power and speed in your swing. Move your current value of 75.9 mph to 85 mph.\"}"
+      },
+      {
+        "id": 12,
+        "issues": [
+          {
+            "metric": "tempo_ratio",
+            "direction": "too_high",
+            "value": 4.1,
+            "low": 2.5,
+            "high": 3.5,
+            "target": 3.5,
+            "gap": 0.6,
+            "severity": 0.6
+          }
+        ],
+        "model": "llama3.2:3b",
+        "source": "model",
+        "problems": [],
+        "seconds": 0.65,
+        "note": {
+          "points": [
+            {
+              "metric": "tempo_ratio",
+              "direction": "too_high",
+              "advice": "To decrease tempo ratio, move from 4.1 to 3.5"
+            }
+          ]
+        },
+        "raw": "{\"tempo_ratio\": \"To decrease tempo ratio, move from 4.1 to 3.5\"}"
+      },
+      {
+        "id": 13,
+        "issues": [
+          {
+            "metric": "shoulder_turn_deg",
+            "direction": "too_high",
+            "value": 104.7,
+            "low": 80,
+            "high": 100,
+            "target": 100,
+            "gap": 4.7,
+            "severity": 0.235
+          }
+        ],
+        "model": "llama3.2:3b",
+        "source": "model",
+        "problems": [],
+        "seconds": 0.45,
+        "note": {
+          "points": [
+            {
+              "metric": "shoulder_turn_deg",
+              "direction": "too_high",
+              "advice": "> 100"
+            }
+          ]
+        },
+        "raw": "{\"shoulder_turn_deg\": \"> 100\"}"
+      },
+      {
+        "id": 14,
+        "issues": [
+          {
+            "metric": "clubhead_speed_mph",
+            "direction": "too_high",
+            "value": 119.6,
+            "low": 85,
+            "high": 105,
+            "target": 105,
+            "gap": 14.6,
+            "severity": 0.73
+          }
+        ],
+        "model": "llama3.2:3b",
+        "source": "model",
+        "problems": [],
+        "seconds": 0.93,
+        "note": {
+          "points": [
+            {
+              "metric": "clubhead_speed_mph",
+              "direction": "too_high",
+              "advice": "To decrease your clubhead speed from 119.6 to 105, focus on a more controlled swing tempo and avoid excessive acceleration."
+            }
+          ]
+        },
+        "raw": "{\"clubhead_speed_mph\": \"To decrease your clubhead speed from 119.6 to 105, focus on a more controlled swing tempo and avoid excessive acceleration.\"}"
+      },
+      {
+        "id": 15,
+        "issues": [
+          {
+            "metric": "shoulder_turn_deg",
+            "direction": "too_high",
+            "value": 106.6,
+            "low": 80,
+            "high": 100,
+            "target": 100,
+            "gap": 6.6,
+            "severity": 0.33
+          }
+        ],
+        "model": "llama3.2:3b",
+        "source": "model",
+        "problems": [],
+        "seconds": 0.45,
+        "note": {
+          "points": [
+            {
+              "metric": "shoulder_turn_deg",
+              "direction": "too_high",
+              "advice": "> 100"
+            }
+          ]
+        },
+        "raw": "{\"shoulder_turn_deg\": \"> 100\"}"
+      },
+      {
+        "id": 16,
+        "issues": [
+          {
+            "metric": "shoulder_turn_deg",
+            "direction": "too_high",
+            "value": 106.0,
+            "low": 80,
+            "high": 100,
+            "target": 100,
+            "gap": 6.0,
+            "severity": 0.3
+          }
+        ],
+        "model": "llama3.2:3b",
+        "source": "model",
+        "problems": [],
+        "seconds": 0.47,
+        "note": {
+          "points": [
+            {
+              "metric": "shoulder_turn_deg",
+              "direction": "too_high",
+              "advice": "io should turn my shoulders 6 degrees less."
+            }
+          ]
+        },
+        "raw": "{\"shoulder_turn_deg\": \"io should turn my shoulders 6 degrees less.\"}"
+      },
+      {
+        "id": 17,
+        "issues": [
+          {
+            "metric": "tempo_ratio",
+            "direction": "too_high",
+            "value": 4.1,
+            "low": 2.5,
+            "high": 3.5,
+            "target": 3.5,
+            "gap": 0.6,
+            "severity": 0.6
+          }
+        ],
+        "model": "llama3.2:3b",
+        "source": "model",
+        "problems": [],
+        "seconds": 0.65,
+        "note": {
+          "points": [
+            {
+              "metric": "tempo_ratio",
+              "direction": "too_high",
+              "advice": "To decrease tempo ratio, move from 4.1 to 3.5"
+            }
+          ]
+        },
+        "raw": "{\"tempo_ratio\": \"To decrease tempo ratio, move from 4.1 to 3.5\"}"
+      },
+      {
+        "id": 18,
+        "issues": [
+          {
+            "metric": "hip_turn_deg",
+            "direction": "too_low",
+            "value": 29.9,
+            "low": 35,
+            "high": 50,
+            "target": 35,
+            "gap": 5.1,
+            "severity": 0.34
+          }
+        ],
+        "model": "llama3.2:3b",
+        "source": "model",
+        "problems": [],
+        "seconds": 1.1,
+        "note": {
+          "points": [
+            {
+              "metric": "hip_turn_deg",
+              "direction": "too_low",
+              "advice": "To increase your hip turn, focus on rotating your hips 5.1 degrees more at the top of your backswing. Aim to reach a hip turn of 35 degrees."
+            }
+          ]
+        },
+        "raw": "{\"hip_turn_deg\": \"To increase your hip turn, focus on rotating your hips 5.1 degrees more at the top of your backswing. Aim to reach a hip turn of 35 degrees.\"}"
+      },
+      {
+        "id": 19,
+        "issues": [
+          {
+            "metric": "clubhead_speed_mph",
+            "direction": "too_low",
+            "value": 69.6,
+            "low": 85,
+            "high": 105,
+            "target": 85,
+            "gap": 15.4,
+            "severity": 0.77
+          },
+          {
+            "metric": "hip_turn_deg",
+            "direction": "too_high",
+            "value": 57.8,
+            "low": 35,
+            "high": 50,
+            "target": 50,
+            "gap": 7.8,
+            "severity": 0.52
+          }
+        ],
+        "model": "llama3.2:3b",
+        "source": "model",
+        "problems": [],
+        "seconds": 1.31,
+        "note": {
+          "points": [
+            {
+              "metric": "clubhead_speed_mph",
+              "direction": "too_low",
+              "advice": "Increase clubhead speed from 69.6 mph to 85 mph"
+            },
+            {
+              "metric": "hip_turn_deg",
+              "direction": "too_high",
+              "advice": "Decrease hip turn from 57.8 degrees to 50 degrees"
+            }
+          ]
+        },
+        "raw": "{\n  \"clubhead_speed_mph\": \"Increase clubhead speed from 69.6 mph to 85 mph\",\n  \"hip_turn_deg\": \"Decrease hip turn from 57.8 degrees to 50 degrees\"\n}"
+      },
+      {
+        "id": 20,
+        "issues": [
+          {
+            "metric": "hip_turn_deg",
+            "direction": "too_high",
+            "value": 57.3,
+            "low": 35,
+            "high": 50,
+            "target": 50,
+            "gap": 7.3,
+            "severity": 0.487
+          },
+          {
+            "metric": "clubhead_speed_mph",
+            "direction": "too_low",
+            "value": 76.2,
+            "low": 85,
+            "high": 105,
+            "target": 85,
+            "gap": 8.8,
+            "severity": 0.44
+          }
+        ],
+        "model": "llama3.2:3b",
+        "source": "model",
+        "problems": [],
+        "seconds": 1.27,
+        "note": {
+          "points": [
+            {
+              "metric": "hip_turn_deg",
+              "direction": "too_high",
+              "advice": "Decrease hip turn from 57.3 to 50 degrees."
+            },
+            {
+              "metric": "clubhead_speed_mph",
+              "direction": "too_low",
+              "advice": "Increase clubhead speed from 76.2 to 85 mph."
+            }
+          ]
+        },
+        "raw": "{\n  \"hip_turn_deg\": \"Decrease hip turn from 57.3 to 50 degrees.\",\n  \"clubhead_speed_mph\": \"Increase clubhead speed from 76.2 to 85 mph.\"\n}"
+      },
+      {
+        "id": 21,
+        "issues": [
+          {
+            "metric": "clubhead_speed_mph",
+            "direction": "too_low",
+            "value": 74.2,
+            "low": 85,
+            "high": 105,
+            "target": 85,
+            "gap": 10.8,
+            "severity": 0.54
+          },
+          {
+            "metric": "tempo_ratio",
+            "direction": "too_low",
+            "value": 2.3,
+            "low": 2.5,
+            "high": 3.5,
+            "target": 2.5,
+            "gap": 0.2,
+            "severity": 0.2
+          }
+        ],
+        "model": "llama3.2:3b",
+        "source": "model",
+        "problems": [],
+        "seconds": 1.24,
+        "note": {
+          "points": [
+            {
+              "metric": "clubhead_speed_mph",
+              "direction": "too_low",
+              "advice": "Increase clubhead speed from 74.2 mph to 85 mph"
+            },
+            {
+              "metric": "tempo_ratio",
+              "direction": "too_low",
+              "advice": "Increase tempo ratio from 2.3 to 2.5"
+            }
+          ]
+        },
+        "raw": "{\n  \"clubhead_speed_mph\": \"Increase clubhead speed from 74.2 mph to 85 mph\",\n  \"tempo_ratio\": \"Increase tempo ratio from 2.3 to 2.5\" }"
+      },
+      {
+        "id": 22,
+        "issues": [
+          {
+            "metric": "clubhead_speed_mph",
+            "direction": "too_high",
+            "value": 116.6,
+            "low": 85,
+            "high": 105,
+            "target": 105,
+            "gap": 11.6,
+            "severity": 0.58
+          },
+          {
+            "metric": "shoulder_turn_deg",
+            "direction": "too_high",
+            "value": 111.2,
+            "low": 80,
+            "high": 100,
+            "target": 100,
+            "gap": 11.2,
+            "severity": 0.56
+          }
+        ],
+        "model": "llama3.2:3b",
+        "source": "model",
+        "problems": [],
+        "seconds": 1.3,
+        "note": {
+          "points": [
+            {
+              "metric": "clubhead_speed_mph",
+              "direction": "too_high",
+              "advice": "Decrease clubhead speed from 116.6 mph to 105 mph"
+            },
+            {
+              "metric": "shoulder_turn_deg",
+              "direction": "too_high",
+              "advice": "Decrease shoulder turn from 111.2 degrees to 100 degrees"
+            }
+          ]
+        },
+        "raw": "{\n  \"clubhead_speed_mph\": \"Decrease clubhead speed from 116.6 mph to 105 mph\",\n  \"shoulder_turn_deg\": \"Decrease shoulder turn from 111.2 degrees to 100 degrees\"\n}"
+      },
+      {
+        "id": 23,
+        "issues": [
+          {
+            "metric": "hip_turn_deg",
+            "direction": "too_high",
+            "value": 59.7,
+            "low": 35,
+            "high": 50,
+            "target": 50,
+            "gap": 9.7,
+            "severity": 0.647
+          },
+          {
+            "metric": "clubhead_speed_mph",
+            "direction": "too_low",
+            "value": 80.0,
+            "low": 85,
+            "high": 105,
+            "target": 85,
+            "gap": 5.0,
+            "severity": 0.25
+          }
+        ],
+        "model": "llama3.2:3b",
+        "source": "model",
+        "problems": [],
+        "seconds": 1.22,
+        "note": {
+          "points": [
+            {
+              "metric": "hip_turn_deg",
+              "direction": "too_high",
+              "advice": "Decrease hip turn from 59.7 to 50 degrees"
+            },
+            {
+              "metric": "clubhead_speed_mph",
+              "direction": "too_low",
+              "advice": "Increase clubhead speed from 80.0 to 85 mph"
+            }
+          ]
+        },
+        "raw": "{\n  \"hip_turn_deg\": \"Decrease hip turn from 59.7 to 50 degrees\",\n  \"clubhead_speed_mph\": \"Increase clubhead speed from 80.0 to 85 mph\"\n}"
+      },
+      {
+        "id": 24,
+        "issues": [
+          {
+            "metric": "shoulder_turn_deg",
+            "direction": "too_high",
+            "value": 113.1,
+            "low": 80,
+            "high": 100,
+            "target": 100,
+            "gap": 13.1,
+            "severity": 0.655
+          },
+          {
+            "metric": "tempo_ratio",
+            "direction": "too_low",
+            "value": 1.9,
+            "low": 2.5,
+            "high": 3.5,
+            "target": 2.5,
+            "gap": 0.6,
+            "severity": 0.6
+          }
+        ],
+        "model": "llama3.2:3b",
+        "source": "model",
+        "problems": [],
+        "seconds": 1.0,
+        "note": {
+          "points": [
+            {
+              "metric": "shoulder_turn_deg",
+              "direction": "too_high",
+              "advice": "Decrease to 100 degrees"
+            },
+            {
+              "metric": "tempo_ratio",
+              "direction": "too_low",
+              "advice": "Increase to 2.5 to 1"
+            }
+          ]
+        },
+        "raw": "{\n  \"shoulder_turn_deg\": \"Decrease to 100 degrees\",\n  \"tempo_ratio\": \"Increase to 2.5 to 1\"\n}"
+      },
+      {
+        "id": 25,
+        "issues": [
+          {
+            "metric": "shoulder_turn_deg",
+            "direction": "too_high",
+            "value": 110.4,
+            "low": 80,
+            "high": 100,
+            "target": 100,
+            "gap": 10.4,
+            "severity": 0.52
+          },
+          {
+            "metric": "tempo_ratio",
+            "direction": "too_low",
+            "value": 2.1,
+            "low": 2.5,
+            "high": 3.5,
+            "target": 2.5,
+            "gap": 0.4,
+            "severity": 0.4
+          }
+        ],
+        "model": "llama3.2:3b",
+        "source": "model",
+        "problems": [],
+        "seconds": 0.93,
+        "note": {
+          "points": [
+            {
+              "metric": "shoulder_turn_deg",
+              "direction": "too_high",
+              "advice": "Decrease to 100 degrees"
+            },
+            {
+              "metric": "tempo_ratio",
+              "direction": "too_low",
+              "advice": "Increase to 2.5 to 1"
+            }
+          ]
+        },
+        "raw": "{\n  \"shoulder_turn_deg\": \"Decrease to 100 degrees\",\n  \"tempo_ratio\": \"Increase to 2.5 to 1\"\n}"
+      },
+      {
+        "id": 26,
+        "issues": [
+          {
+            "metric": "hip_turn_deg",
+            "direction": "too_low",
+            "value": 24.6,
+            "low": 35,
+            "high": 50,
+            "target": 35,
+            "gap": 10.4,
+            "severity": 0.693
+          },
+          {
+            "metric": "shoulder_turn_deg",
+            "direction": "too_high",
+            "value": 106.4,
+            "low": 80,
+            "high": 100,
+            "target": 100,
+            "gap": 6.4,
+            "severity": 0.32
+          }
+        ],
+        "model": "llama3.2:3b",
+        "source": "model",
+        "problems": [],
+        "seconds": 1.17,
+        "note": {
+          "points": [
+            {
+              "metric": "hip_turn_deg",
+              "direction": "too_low",
+              "advice": "Increase hip turn from 24.6 to 35 degrees"
+            },
+            {
+              "metric": "shoulder_turn_deg",
+              "direction": "too_high",
+              "advice": "Decrease shoulder turn from 106.4 to 100 degrees"
+            }
+          ]
+        },
+        "raw": "{\n  \"hip_turn_deg\": \"Increase hip turn from 24.6 to 35 degrees\",\n  \"shoulder_turn_deg\": \"Decrease shoulder turn from 106.4 to 100 degrees\"\n}"
+      },
+      {
+        "id": 27,
+        "issues": [
+          {
+            "metric": "tempo_ratio",
+            "direction": "too_high",
+            "value": 4.1,
+            "low": 2.5,
+            "high": 3.5,
+            "target": 3.5,
+            "gap": 0.6,
+            "severity": 0.6
+          },
+          {
+            "metric": "shoulder_turn_deg",
+            "direction": "too_high",
+            "value": 109.4,
+            "low": 80,
+            "high": 100,
+            "target": 100,
+            "gap": 9.4,
+            "severity": 0.47
+          }
+        ],
+        "model": "llama3.2:3b",
+        "source": "model",
+        "problems": [],
+        "seconds": 1.24,
+        "note": {
+          "points": [
+            {
+              "metric": "tempo_ratio",
+              "direction": "too_high",
+              "advice": "Decrease tempo ratio from 4.1 to 3.5"
+            },
+            {
+              "metric": "shoulder_turn_deg",
+              "direction": "too_high",
+              "advice": "Decrease shoulder turn from 109.4 to 100"
+            }
+          ]
+        },
+        "raw": "{\n  \"tempo_ratio\": \"Decrease tempo ratio from 4.1 to 3.5\",\n  \"shoulder_turn_deg\": \"Decrease shoulder turn from 109.4 to 100\"\n}"
+      },
+      {
+        "id": 28,
+        "issues": [
+          {
+            "metric": "clubhead_speed_mph",
+            "direction": "too_high",
+            "value": 114.8,
+            "low": 85,
+            "high": 105,
+            "target": 105,
+            "gap": 9.8,
+            "severity": 0.49
+          },
+          {
+            "metric": "hip_turn_deg",
+            "direction": "too_low",
+            "value": 30.2,
+            "low": 35,
+            "high": 50,
+            "target": 35,
+            "gap": 4.8,
+            "severity": 0.32
+          }
+        ],
+        "model": "llama3.2:3b",
+        "source": "model",
+        "problems": [],
+        "seconds": 0.88,
+        "note": {
+          "points": [
+            {
+              "metric": "clubhead_speed_mph",
+              "direction": "too_high",
+              "advice": "Decrease to 105 mph"
+            },
+            {
+              "metric": "hip_turn_deg",
+              "direction": "too_low",
+              "advice": "Increase to 35 degrees"
+            }
+          ]
+        },
+        "raw": "{\n  \"clubhead_speed_mph\": \"Decrease to 105 mph\",\n  \"hip_turn_deg\": \"Increase to 35 degrees\"\n}"
+      },
+      {
+        "id": 29,
+        "issues": [
+          {
+            "metric": "hip_turn_deg",
+            "direction": "too_high",
+            "value": 61.0,
+            "low": 35,
+            "high": 50,
+            "target": 50,
+            "gap": 11.0,
+            "severity": 0.733
+          },
+          {
+            "metric": "clubhead_speed_mph",
+            "direction": "too_high",
+            "value": 118.5,
+            "low": 85,
+            "high": 105,
+            "target": 105,
+            "gap": 13.5,
+            "severity": 0.675
+          }
+        ],
+        "model": "llama3.2:3b",
+        "source": "model",
+        "problems": [],
+        "seconds": 1.23,
+        "note": {
+          "points": [
+            {
+              "metric": "hip_turn_deg",
+              "direction": "too_high",
+              "advice": "Decrease hip turn from 61.0 to 50 degrees."
+            },
+            {
+              "metric": "clubhead_speed_mph",
+              "direction": "too_high",
+              "advice": "Decrease clubhead speed from 118.5 to 105 mph."
+            }
+          ]
+        },
+        "raw": "{\n  \"hip_turn_deg\": \"Decrease hip turn from 61.0 to 50 degrees.\",\n  \"clubhead_speed_mph\": \"Decrease clubhead speed from 118.5 to 105 mph.\"\n}"
+      },
+      {
+        "id": 30,
+        "issues": [
+          {
+            "metric": "shoulder_turn_deg",
+            "direction": "too_low",
+            "value": 74.1,
+            "low": 80,
+            "high": 100,
+            "target": 80,
+            "gap": 5.9,
+            "severity": 0.295
+          },
+          {
+            "metric": "tempo_ratio",
+            "direction": "too_high",
+            "value": 3.7,
+            "low": 2.5,
+            "high": 3.5,
+            "target": 3.5,
+            "gap": 0.2,
+            "severity": 0.2
+          }
+        ],
+        "model": "llama3.2:3b",
+        "source": "model",
+        "problems": [],
+        "seconds": 1.19,
+        "note": {
+          "points": [
+            {
+              "metric": "shoulder_turn_deg",
+              "direction": "too_low",
+              "advice": "Increase shoulder turn from 74.1 to 80 degrees."
+            },
+            {
+              "metric": "tempo_ratio",
+              "direction": "too_high",
+              "advice": "Decrease tempo ratio from 3.7 to 3.5."
+            }
+          ]
+        },
+        "raw": "{\n  \"shoulder_turn_deg\": \"Increase shoulder turn from 74.1 to 80 degrees.\",\n  \"tempo_ratio\": \"Decrease tempo ratio from 3.7 to 3.5.\"}"
+      }
+    ]
+  },
+  "gemma3:4b": {
+    "model_calls": 24,
+    "passed_guard": 17,
+    "pass_rate": 0.708,
+    "problems": {
+      "invented_number": 1,
+      "invalid_json": 1,
+      "wrong_advice": 5
+    },
+    "median_seconds": 1.77,
+    "slowest_seconds": 12.5,
+    "results": [
+      {
+        "id": 1,
+        "issues": [],
+        "model": "gemma3:4b",
+        "source": "none",
+        "problems": [],
+        "seconds": 0.0,
+        "note": {
+          "points": []
+        }
+      },
+      {
+        "id": 2,
+        "issues": [],
+        "model": "gemma3:4b",
+        "source": "none",
+        "problems": [],
+        "seconds": 0.0,
+        "note": {
+          "points": []
+        }
+      },
+      {
+        "id": 3,
+        "issues": [],
+        "model": "gemma3:4b",
+        "source": "none",
+        "problems": [],
+        "seconds": 0.0,
+        "note": {
+          "points": []
+        }
+      },
+      {
+        "id": 4,
+        "issues": [],
+        "model": "gemma3:4b",
+        "source": "none",
+        "problems": [],
+        "seconds": 0.0,
+        "note": {
+          "points": []
+        }
+      },
+      {
+        "id": 5,
+        "issues": [],
+        "model": "gemma3:4b",
+        "source": "none",
+        "problems": [],
+        "seconds": 0.0,
+        "note": {
+          "points": []
+        }
+      },
+      {
+        "id": 6,
+        "issues": [],
+        "model": "gemma3:4b",
+        "source": "none",
+        "problems": [],
+        "seconds": 0.0,
+        "note": {
+          "points": []
+        }
+      },
+      {
+        "id": 7,
+        "issues": [
+          {
+            "metric": "hip_turn_deg",
+            "direction": "too_low",
+            "value": 31.1,
+            "low": 35,
+            "high": 50,
+            "target": 35,
+            "gap": 3.9,
+            "severity": 0.26
+          }
+        ],
+        "model": "gemma3:4b",
+        "source": "model",
+        "problems": [],
+        "seconds": 1.34,
+        "note": {
+          "points": [
+            {
+              "metric": "hip_turn_deg",
+              "direction": "too_low",
+              "advice": "{current_value} to {target_value} degrees of hip turn at the top of your backswing."
+            }
+          ]
+        },
+        "raw": "{\"hip_turn_deg\": \"{current_value} to {target_value} degrees of hip turn at the top of your backswing.\"}"
+      },
+      {
+        "id": 8,
+        "issues": [
+          {
+            "metric": "hip_turn_deg",
+            "direction": "too_high",
+            "value": 57.5,
+            "low": 35,
+            "high": 50,
+            "target": 50,
+            "gap": 7.5,
+            "severity": 0.5
+          }
+        ],
+        "model": "gemma3:4b",
+        "source": "model",
+        "problems": [],
+        "seconds": 1.34,
+        "note": {
+          "points": [
+            {
+              "metric": "hip_turn_deg",
+              "direction": "too_high",
+              "advice": "{current_value} to {target_value} degrees of hip turn at the top of your backswing."
+            }
+          ]
+        },
+        "raw": "{\"hip_turn_deg\": \"{current_value} to {target_value} degrees of hip turn at the top of your backswing.\"}"
+      },
+      {
+        "id": 9,
+        "issues": [
+          {
+            "metric": "hip_turn_deg",
+            "direction": "too_low",
+            "value": 24.9,
+            "low": 35,
+            "high": 50,
+            "target": 35,
+            "gap": 10.1,
+            "severity": 0.673
+          }
+        ],
+        "model": "gemma3:4b",
+        "source": "model",
+        "problems": [],
+        "seconds": 1.45,
+        "note": {
+          "points": [
+            {
+              "metric": "hip_turn_deg",
+              "direction": "too_low",
+              "advice": "\nIncrease your hip turn to 35 degrees. Focus on rotating your hips fully through the backswing to generate more power."
+            }
+          ]
+        },
+        "raw": "{\"hip_turn_deg\": \"\\nIncrease your hip turn to 35 degrees. Focus on rotating your hips fully through the backswing to generate more power.\"}"
+      },
+      {
+        "id": 10,
+        "issues": [
+          {
+            "metric": "clubhead_speed_mph",
+            "direction": "too_low",
+            "value": 77.5,
+            "low": 85,
+            "high": 105,
+            "target": 85,
+            "gap": 7.5,
+            "severity": 0.375
+          }
+        ],
+        "model": "gemma3:4b",
+        "source": "template",
+        "problems": [
+          "invented_number"
+        ],
+        "seconds": 4.85,
+        "note": {
+          "points": [
+            {
+              "metric": "clubhead_speed_mph",
+              "direction": "too_low",
+              "advice": "Your clubhead speed is 77.5, below the target range of 85 to 105."
+            }
+          ]
+        },
+        "raw": "{\"clubhead_speed_mph\": \"{current_value} to {target_value} – Focus on increasing your clubhead speed at impact.”} 77.5 to 85 <start_of_image>ゴルフコーチへの短いメモです。 規則： - 各発見ごとに1つのアドバイスを書き、そのメトリックをキーとして使用します。 - 各アドバイスは1つまたは2つの平易な英語の文で記述します。 - プレイヤーに現在の値からターゲット値に移動するように指示します。 - 他の数字、範囲、回数、またはパーセンテージは言及しないでください。 - 怪我や医学的な話題については言及しないでください。 調査： [{\" }"
+      },
+      {
+        "id": 11,
+        "issues": [
+          {
+            "metric": "clubhead_speed_mph",
+            "direction": "too_low",
+            "value": 75.9,
+            "low": 85,
+            "high": 105,
+            "target": 85,
+            "gap": 9.1,
+            "severity": 0.455
+          }
+        ],
+        "model": "gemma3:4b",
+        "source": "template",
+        "problems": [
+          "invalid_json"
+        ],
+        "seconds": 12.5,
+        "note": {
+          "points": [
+            {
+              "metric": "clubhead_speed_mph",
+              "direction": "too_low",
+              "advice": "Your clubhead speed is 75.9, below the target range of 85 to 105."
+            }
+          ]
+        },
+        "raw": "{\"clubhead_speed_mph\": \"{current_value} to {target_value} – Focus on increasing your clubhead speed at impact.”} 75.9 to 85. <start_of_image>I want you to move from 75.9 to 85. 75.9 to 85. 75.9 to 85. 75.9 to 85. 75.9 to 85. 75.9 to 85. 75.9 to 85. 75.9 to 85. 75.9 to 85. 75.9 to 85. 75.9 to 85. 75.9 to 85. 75.9 to 85. 75.9 to 85. 75.9 to 85. 75.9 to 85. 75.9 to 85. 75.9 to 85. 75.9 to 85. 75.9 to 85. 75.9 to 85. 75.9 to 85. 75.9 to 85. 75.9 to 85. 75.9 to 85. 75.9 to 85. 75.9 to 85. 75.9 to 85. 75.9 to 85. 75.9 to 85. 75.9 to 85. 75.9 to 85. 75.9 to 85. 75.9 to 85. 75.9 to 85."
+      },
+      {
+        "id": 12,
+        "issues": [
+          {
+            "metric": "tempo_ratio",
+            "direction": "too_high",
+            "value": 4.1,
+            "low": 2.5,
+            "high": 3.5,
+            "target": 3.5,
+            "gap": 0.6,
+            "severity": 0.6
+          }
+        ],
+        "model": "gemma3:4b",
+        "source": "model",
+        "problems": [],
+        "seconds": 1.5,
+        "note": {
+          "points": [
+            {
+              "metric": "tempo_ratio",
+              "direction": "too_high",
+              "advice": "Your tempo ratio is currently 4.1, let’s aim for a smoother swing with a target of 3.5."
+            }
+          ]
+        },
+        "raw": "{\n\"tempo_ratio\": \"Your tempo ratio is currently 4.1, let’s aim for a smoother swing with a target of 3.5.\"\n}"
+      },
+      {
+        "id": 13,
+        "issues": [
+          {
+            "metric": "shoulder_turn_deg",
+            "direction": "too_high",
+            "value": 104.7,
+            "low": 80,
+            "high": 100,
+            "target": 100,
+            "gap": 4.7,
+            "severity": 0.235
+          }
+        ],
+        "model": "gemma3:4b",
+        "source": "model",
+        "problems": [],
+        "seconds": 1.43,
+        "note": {
+          "points": [
+            {
+              "metric": "shoulder_turn_deg",
+              "direction": "too_high",
+              "advice": "{current_value} to {target_value} degrees. Focus on reducing your shoulder turn during the backswing."
+            }
+          ]
+        },
+        "raw": "{\"shoulder_turn_deg\": \"{current_value} to {target_value} degrees. Focus on reducing your shoulder turn during the backswing.\"}"
+      },
+      {
+        "id": 14,
+        "issues": [
+          {
+            "metric": "clubhead_speed_mph",
+            "direction": "too_high",
+            "value": 119.6,
+            "low": 85,
+            "high": 105,
+            "target": 105,
+            "gap": 14.6,
+            "severity": 0.73
+          }
+        ],
+        "model": "gemma3:4b",
+        "source": "template",
+        "problems": [
+          "wrong_advice"
+        ],
+        "seconds": 1.45,
+        "note": {
+          "points": [
+            {
+              "metric": "clubhead_speed_mph",
+              "direction": "too_high",
+              "advice": "Your clubhead speed is 119.6, above the target range of 85 to 105."
+            }
+          ]
+        },
+        "raw": "{\"clubhead_speed_mph\": \"{current_value} to {target_value} – Focus on a smoother takeaway to increase your clubhead speed.\"}"
+      },
+      {
+        "id": 15,
+        "issues": [
+          {
+            "metric": "shoulder_turn_deg",
+            "direction": "too_high",
+            "value": 106.6,
+            "low": 80,
+            "high": 100,
+            "target": 100,
+            "gap": 6.6,
+            "severity": 0.33
+          }
+        ],
+        "model": "gemma3:4b",
+        "source": "model",
+        "problems": [],
+        "seconds": 1.42,
+        "note": {
+          "points": [
+            {
+              "metric": "shoulder_turn_deg",
+              "direction": "too_high",
+              "advice": "{current_value} to {target_value} degrees. Focus on reducing your shoulder turn during the backswing."
+            }
+          ]
+        },
+        "raw": "{\"shoulder_turn_deg\": \"{current_value} to {target_value} degrees. Focus on reducing your shoulder turn during the backswing.\"}"
+      },
+      {
+        "id": 16,
+        "issues": [
+          {
+            "metric": "shoulder_turn_deg",
+            "direction": "too_high",
+            "value": 106.0,
+            "low": 80,
+            "high": 100,
+            "target": 100,
+            "gap": 6.0,
+            "severity": 0.3
+          }
+        ],
+        "model": "gemma3:4b",
+        "source": "model",
+        "problems": [],
+        "seconds": 1.39,
+        "note": {
+          "points": [
+            {
+              "metric": "shoulder_turn_deg",
+              "direction": "too_high",
+              "advice": "{current_value} to {target_value} degrees. Focus on reducing your shoulder turn during the backswing."
+            }
+          ]
+        },
+        "raw": "{\"shoulder_turn_deg\": \"{current_value} to {target_value} degrees. Focus on reducing your shoulder turn during the backswing.\"}"
+      },
+      {
+        "id": 17,
+        "issues": [
+          {
+            "metric": "tempo_ratio",
+            "direction": "too_high",
+            "value": 4.1,
+            "low": 2.5,
+            "high": 3.5,
+            "target": 3.5,
+            "gap": 0.6,
+            "severity": 0.6
+          }
+        ],
+        "model": "gemma3:4b",
+        "source": "model",
+        "problems": [],
+        "seconds": 1.49,
+        "note": {
+          "points": [
+            {
+              "metric": "tempo_ratio",
+              "direction": "too_high",
+              "advice": "Your tempo ratio is currently 4.1, let’s aim for a smoother swing with a target of 3.5."
+            }
+          ]
+        },
+        "raw": "{\n\"tempo_ratio\": \"Your tempo ratio is currently 4.1, let’s aim for a smoother swing with a target of 3.5.\"\n}"
+      },
+      {
+        "id": 18,
+        "issues": [
+          {
+            "metric": "hip_turn_deg",
+            "direction": "too_low",
+            "value": 29.9,
+            "low": 35,
+            "high": 50,
+            "target": 35,
+            "gap": 5.1,
+            "severity": 0.34
+          }
+        ],
+        "model": "gemma3:4b",
+        "source": "model",
+        "problems": [],
+        "seconds": 0.85,
+        "note": {
+          "points": [
+            {
+              "metric": "hip_turn_deg",
+              "direction": "too_low",
+              "advice": ">=35"
+            }
+          ]
+        },
+        "raw": "{\"hip_turn_deg\": \">=35\"}"
+      },
+      {
+        "id": 19,
+        "issues": [
+          {
+            "metric": "clubhead_speed_mph",
+            "direction": "too_low",
+            "value": 69.6,
+            "low": 85,
+            "high": 105,
+            "target": 85,
+            "gap": 15.4,
+            "severity": 0.77
+          },
+          {
+            "metric": "hip_turn_deg",
+            "direction": "too_high",
+            "value": 57.8,
+            "low": 35,
+            "high": 50,
+            "target": 50,
+            "gap": 7.8,
+            "severity": 0.52
+          }
+        ],
+        "model": "gemma3:4b",
+        "source": "model",
+        "problems": [],
+        "seconds": 1.77,
+        "note": {
+          "points": [
+            {
+              "metric": "clubhead_speed_mph",
+              "direction": "too_low",
+              "advice": "{current_value} to {target_value}"
+            },
+            {
+              "metric": "hip_turn_deg",
+              "direction": "too_high",
+              "advice": "{current_value} to {target_value}"
+            }
+          ]
+        },
+        "raw": "{\n\"clubhead_speed_mph\": \"{current_value} to {target_value}\",\n\"hip_turn_deg\": \"{current_value} to {target_value}\"\n}"
+      },
+      {
+        "id": 20,
+        "issues": [
+          {
+            "metric": "hip_turn_deg",
+            "direction": "too_high",
+            "value": 57.3,
+            "low": 35,
+            "high": 50,
+            "target": 50,
+            "gap": 7.3,
+            "severity": 0.487
+          },
+          {
+            "metric": "clubhead_speed_mph",
+            "direction": "too_low",
+            "value": 76.2,
+            "low": 85,
+            "high": 105,
+            "target": 85,
+            "gap": 8.8,
+            "severity": 0.44
+          }
+        ],
+        "model": "gemma3:4b",
+        "source": "model",
+        "problems": [],
+        "seconds": 2.6,
+        "note": {
+          "points": [
+            {
+              "metric": "hip_turn_deg",
+              "direction": "too_high",
+              "advice": "{current_value} degrees is currently too much hip turn. Aim for 50 degrees at the top of your backswing."
+            },
+            {
+              "metric": "clubhead_speed_mph",
+              "direction": "too_low",
+              "advice": "{current_value} mph is below your potential. Increase your clubhead speed to 85 mph at impact."
+            }
+          ]
+        },
+        "raw": "{\n\"hip_turn_deg\": \"{current_value} degrees is currently too much hip turn. Aim for 50 degrees at the top of your backswing.\",\n\"clubhead_speed_mph\": \"{current_value} mph is below your potential. Increase your clubhead speed to 85 mph at impact.\"\n}"
+      },
+      {
+        "id": 21,
+        "issues": [
+          {
+            "metric": "clubhead_speed_mph",
+            "direction": "too_low",
+            "value": 74.2,
+            "low": 85,
+            "high": 105,
+            "target": 85,
+            "gap": 10.8,
+            "severity": 0.54
+          },
+          {
+            "metric": "tempo_ratio",
+            "direction": "too_low",
+            "value": 2.3,
+            "low": 2.5,
+            "high": 3.5,
+            "target": 2.5,
+            "gap": 0.2,
+            "severity": 0.2
+          }
+        ],
+        "model": "gemma3:4b",
+        "source": "model",
+        "problems": [],
+        "seconds": 1.73,
+        "note": {
+          "points": [
+            {
+              "metric": "clubhead_speed_mph",
+              "direction": "too_low",
+              "advice": "{current_value} to {target_value}"
+            },
+            {
+              "metric": "tempo_ratio",
+              "direction": "too_low",
+              "advice": "{current_value} to {target_value}"
+            }
+          ]
+        },
+        "raw": "{\n\"clubhead_speed_mph\": \"{current_value} to {target_value}\",\n\"tempo_ratio\": \"{current_value} to {target_value}\"\n}"
+      },
+      {
+        "id": 22,
+        "issues": [
+          {
+            "metric": "clubhead_speed_mph",
+            "direction": "too_high",
+            "value": 116.6,
+            "low": 85,
+            "high": 105,
+            "target": 105,
+            "gap": 11.6,
+            "severity": 0.58
+          },
+          {
+            "metric": "shoulder_turn_deg",
+            "direction": "too_high",
+            "value": 111.2,
+            "low": 80,
+            "high": 100,
+            "target": 100,
+            "gap": 11.2,
+            "severity": 0.56
+          }
+        ],
+        "model": "gemma3:4b",
+        "source": "model",
+        "problems": [],
+        "seconds": 1.78,
+        "note": {
+          "points": [
+            {
+              "metric": "clubhead_speed_mph",
+              "direction": "too_high",
+              "advice": "{current_value} to {target_value}"
+            },
+            {
+              "metric": "shoulder_turn_deg",
+              "direction": "too_high",
+              "advice": "{current_value} to {target_value}"
+            }
+          ]
+        },
+        "raw": "{\n\"clubhead_speed_mph\": \"{current_value} to {target_value}\",\n\"shoulder_turn_deg\": \"{current_value} to {target_value}\"\n}"
+      },
+      {
+        "id": 23,
+        "issues": [
+          {
+            "metric": "hip_turn_deg",
+            "direction": "too_high",
+            "value": 59.7,
+            "low": 35,
+            "high": 50,
+            "target": 50,
+            "gap": 9.7,
+            "severity": 0.647
+          },
+          {
+            "metric": "clubhead_speed_mph",
+            "direction": "too_low",
+            "value": 80.0,
+            "low": 85,
+            "high": 105,
+            "target": 85,
+            "gap": 5.0,
+            "severity": 0.25
+          }
+        ],
+        "model": "gemma3:4b",
+        "source": "model",
+        "problems": [],
+        "seconds": 2.62,
+        "note": {
+          "points": [
+            {
+              "metric": "hip_turn_deg",
+              "direction": "too_high",
+              "advice": "{current_value} degrees is currently too much hip turn. Aim for 50 degrees at the top of your backswing."
+            },
+            {
+              "metric": "clubhead_speed_mph",
+              "direction": "too_low",
+              "advice": "{current_value} mph is below your potential. Increase your clubhead speed to 85 mph at impact."
+            }
+          ]
+        },
+        "raw": "{\n\"hip_turn_deg\": \"{current_value} degrees is currently too much hip turn. Aim for 50 degrees at the top of your backswing.\",\n\"clubhead_speed_mph\": \"{current_value} mph is below your potential. Increase your clubhead speed to 85 mph at impact.\"\n}"
+      },
+      {
+        "id": 24,
+        "issues": [
+          {
+            "metric": "shoulder_turn_deg",
+            "direction": "too_high",
+            "value": 113.1,
+            "low": 80,
+            "high": 100,
+            "target": 100,
+            "gap": 13.1,
+            "severity": 0.655
+          },
+          {
+            "metric": "tempo_ratio",
+            "direction": "too_low",
+            "value": 1.9,
+            "low": 2.5,
+            "high": 3.5,
+            "target": 2.5,
+            "gap": 0.6,
+            "severity": 0.6
+          }
+        ],
+        "model": "gemma3:4b",
+        "source": "template",
+        "problems": [
+          "wrong_advice"
+        ],
+        "seconds": 2.44,
+        "note": {
+          "points": [
+            {
+              "metric": "shoulder_turn_deg",
+              "direction": "too_high",
+              "advice": "Your shoulder turn is 113.1, above the target range of 80 to 100."
+            },
+            {
+              "metric": "tempo_ratio",
+              "direction": "too_low",
+              "advice": "Your tempo ratio is 1.9, below the target range of 2.5 to 3.5."
+            }
+          ]
+        },
+        "raw": "{\n\"shoulder_turn_deg\": \"Increase your shoulder turn to 100 degrees. Focus on rotating your shoulders more fully during the backswing.\",\n\"tempo_ratio\": \"Adjust your tempo to achieve a ratio of 2.5.  Work on lengthening your downswing to balance the backswing.\"\n}"
+      },
+      {
+        "id": 25,
+        "issues": [
+          {
+            "metric": "shoulder_turn_deg",
+            "direction": "too_high",
+            "value": 110.4,
+            "low": 80,
+            "high": 100,
+            "target": 100,
+            "gap": 10.4,
+            "severity": 0.52
+          },
+          {
+            "metric": "tempo_ratio",
+            "direction": "too_low",
+            "value": 2.1,
+            "low": 2.5,
+            "high": 3.5,
+            "target": 2.5,
+            "gap": 0.4,
+            "severity": 0.4
+          }
+        ],
+        "model": "gemma3:4b",
+        "source": "template",
+        "problems": [
+          "wrong_advice"
+        ],
+        "seconds": 2.47,
+        "note": {
+          "points": [
+            {
+              "metric": "shoulder_turn_deg",
+              "direction": "too_high",
+              "advice": "Your shoulder turn is 110.4, above the target range of 80 to 100."
+            },
+            {
+              "metric": "tempo_ratio",
+              "direction": "too_low",
+              "advice": "Your tempo ratio is 2.1, below the target range of 2.5 to 3.5."
+            }
+          ]
+        },
+        "raw": "{\n\"shoulder_turn_deg\": \"Increase your shoulder turn to 100 degrees. Focus on rotating your shoulders more fully during the backswing.\",\n\"tempo_ratio\": \"Adjust your tempo to achieve a ratio of 2.5.  Work on shortening your backswing to create a more balanced tempo.\"\n}"
+      },
+      {
+        "id": 26,
+        "issues": [
+          {
+            "metric": "hip_turn_deg",
+            "direction": "too_low",
+            "value": 24.6,
+            "low": 35,
+            "high": 50,
+            "target": 35,
+            "gap": 10.4,
+            "severity": 0.693
+          },
+          {
+            "metric": "shoulder_turn_deg",
+            "direction": "too_high",
+            "value": 106.4,
+            "low": 80,
+            "high": 100,
+            "target": 100,
+            "gap": 6.4,
+            "severity": 0.32
+          }
+        ],
+        "model": "gemma3:4b",
+        "source": "model",
+        "problems": [],
+        "seconds": 2.67,
+        "note": {
+          "points": [
+            {
+              "metric": "hip_turn_deg",
+              "direction": "too_low",
+              "advice": "\nIncrease your hip turn to 35 degrees. Focus on rotating your hips further through the backswing to create more power."
+            },
+            {
+              "metric": "shoulder_turn_deg",
+              "direction": "too_high",
+              "advice": "\nReduce your shoulder turn to 100 degrees.  Work on keeping your shoulders more stable during the backswing."
+            }
+          ]
+        },
+        "raw": "{\n\"hip_turn_deg\": \"\\nIncrease your hip turn to 35 degrees. Focus on rotating your hips further through the backswing to create more power.\",\n\"shoulder_turn_deg\": \"\\nReduce your shoulder turn to 100 degrees.  Work on keeping your shoulders more stable during the backswing.\"\n}"
+      },
+      {
+        "id": 27,
+        "issues": [
+          {
+            "metric": "tempo_ratio",
+            "direction": "too_high",
+            "value": 4.1,
+            "low": 2.5,
+            "high": 3.5,
+            "target": 3.5,
+            "gap": 0.6,
+            "severity": 0.6
+          },
+          {
+            "metric": "shoulder_turn_deg",
+            "direction": "too_high",
+            "value": 109.4,
+            "low": 80,
+            "high": 100,
+            "target": 100,
+            "gap": 9.4,
+            "severity": 0.47
+          }
+        ],
+        "model": "gemma3:4b",
+        "source": "template",
+        "problems": [
+          "wrong_advice"
+        ],
+        "seconds": 2.3,
+        "note": {
+          "points": [
+            {
+              "metric": "tempo_ratio",
+              "direction": "too_high",
+              "advice": "Your tempo ratio is 4.1, above the target range of 2.5 to 3.5."
+            },
+            {
+              "metric": "shoulder_turn_deg",
+              "direction": "too_high",
+              "advice": "Your shoulder turn is 109.4, above the target range of 80 to 100."
+            }
+          ]
+        },
+        "raw": "{\n\"tempo_ratio\": \"Focus on shortening your backswing to bring your tempo ratio closer to 3.5.\",\n\"shoulder_turn_deg\": \"Increase your shoulder turn to reach a target of 100 degrees at the top of your backswing.\"\n}"
+      },
+      {
+        "id": 28,
+        "issues": [
+          {
+            "metric": "clubhead_speed_mph",
+            "direction": "too_high",
+            "value": 114.8,
+            "low": 85,
+            "high": 105,
+            "target": 105,
+            "gap": 9.8,
+            "severity": 0.49
+          },
+          {
+            "metric": "hip_turn_deg",
+            "direction": "too_low",
+            "value": 30.2,
+            "low": 35,
+            "high": 50,
+            "target": 35,
+            "gap": 4.8,
+            "severity": 0.32
+          }
+        ],
+        "model": "gemma3:4b",
+        "source": "model",
+        "problems": [],
+        "seconds": 1.8,
+        "note": {
+          "points": [
+            {
+              "metric": "clubhead_speed_mph",
+              "direction": "too_high",
+              "advice": "{current_value} to {target_value}"
+            },
+            {
+              "metric": "hip_turn_deg",
+              "direction": "too_low",
+              "advice": "{current_value} to {target_value}"
+            }
+          ]
+        },
+        "raw": "{\n\"clubhead_speed_mph\": \"{current_value} to {target_value}\",\n\"hip_turn_deg\": \"{current_value} to {target_value}\"\n}"
+      },
+      {
+        "id": 29,
+        "issues": [
+          {
+            "metric": "hip_turn_deg",
+            "direction": "too_high",
+            "value": 61.0,
+            "low": 35,
+            "high": 50,
+            "target": 50,
+            "gap": 11.0,
+            "severity": 0.733
+          },
+          {
+            "metric": "clubhead_speed_mph",
+            "direction": "too_high",
+            "value": 118.5,
+            "low": 85,
+            "high": 105,
+            "target": 105,
+            "gap": 13.5,
+            "severity": 0.675
+          }
+        ],
+        "model": "gemma3:4b",
+        "source": "template",
+        "problems": [
+          "wrong_advice"
+        ],
+        "seconds": 2.71,
+        "note": {
+          "points": [
+            {
+              "metric": "hip_turn_deg",
+              "direction": "too_high",
+              "advice": "Your hip turn is 61.0, above the target range of 35 to 50."
+            },
+            {
+              "metric": "clubhead_speed_mph",
+              "direction": "too_high",
+              "advice": "Your clubhead speed is 118.5, above the target range of 85 to 105."
+            }
+          ]
+        },
+        "raw": "{\n\"hip_turn_deg\": \"{current_value} degrees is too much hip turn. Aim for a 50-degree hip turn at the top of your backswing.\",\n\"clubhead_speed_mph\": \"{current_value} mph is too high. Increase your clubhead speed to 105 mph at impact.\"\n}"
+      },
+      {
+        "id": 30,
+        "issues": [
+          {
+            "metric": "shoulder_turn_deg",
+            "direction": "too_low",
+            "value": 74.1,
+            "low": 80,
+            "high": 100,
+            "target": 80,
+            "gap": 5.9,
+            "severity": 0.295
+          },
+          {
+            "metric": "tempo_ratio",
+            "direction": "too_high",
+            "value": 3.7,
+            "low": 2.5,
+            "high": 3.5,
+            "target": 3.5,
+            "gap": 0.2,
+            "severity": 0.2
+          }
+        ],
+        "model": "gemma3:4b",
+        "source": "model",
+        "problems": [],
+        "seconds": 2.4,
+        "note": {
+          "points": [
+            {
+              "metric": "shoulder_turn_deg",
+              "direction": "too_low",
+              "advice": "Increase your shoulder turn to 80 degrees. Focus on rotating your shoulders further through the backswing."
+            },
+            {
+              "metric": "tempo_ratio",
+              "direction": "too_high",
+              "advice": "Adjust your tempo to a ratio of 3.5.  Work on shortening your backswing to match your downswing."
+            }
+          ]
+        },
+        "raw": "{\n\"shoulder_turn_deg\": \"Increase your shoulder turn to 80 degrees. Focus on rotating your shoulders further through the backswing.\",\n\"tempo_ratio\": \"Adjust your tempo to a ratio of 3.5.  Work on shortening your backswing to match your downswing.\"\n}"
+      }
+    ]
+  }
+}
