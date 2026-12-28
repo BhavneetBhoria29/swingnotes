@@ -14,8 +14,8 @@ Output: *"Your hip turn is 29.5 degrees, so increase it to 35 degrees. Rotate yo
 
 1. **Python finds the issues.** It compares each measurement with a range, picks the two biggest problems and sets the target.
 2. **A local model writes the sentence.** Each finding goes to Ollama as its own request.
-3. **A guard checks the result.** It rejects invented numbers, wrong targets, advice that points the wrong way and unreadable text.
-4. **Rejected notes become a fixed template,** so the user always gets something safe.
+3. **A guard checks the result.** It looks for invented numbers, wrong targets, advice that points the wrong way and unreadable text. It doesn't catch everything (see Results).
+4. **Rejected notes become a fixed template,** so a failed check never reaches the user.
 
 The main idea: code makes the decisions, and the model only does the wording.
 
@@ -45,7 +45,7 @@ Llama had no notes like that, so it is the default model.
 ## What I learned
 
 - **Read the outputs, not just the score.** My first guard rejected a good note and passed several bad ones.
-- **A prompt rule made things worse.** Telling the models which limit to aim for confused them. Moving that choice into code fixed it.
+- **A prompt rule made things worse.** Telling the models which limit to aim for lowered both scores. Moving that choice into code raised them.
 - **A higher score can mean worse notes.** In v4 Llama first scored 23 of 24, but "> 100" counted as a pass.
 
 ## Known limits
