@@ -2,6 +2,8 @@
 import re
 
 NUMBER = re.compile(r"\d+(?:[.,]\d+)?")
+# "3 to 1", "3 zu 1" and "3:1" are ways to write a ratio, so the 1 isn't a claim.
+RATIO_SUFFIX = re.compile(r"\s*(?:to|zu|:)\s*1(?![.,]?\d)")
 
 
 def numbers_in(text: str) -> list[float]:
@@ -13,19 +15,32 @@ def check(note: dict, issues: list[dict]) -> list[str]:
     """Return a list of problems. An empty list means the note passed."""
     problems = []
     expected = {i["metric"]: i for i in issues}
-    points = note["points"]
+    metrics = [p["metric"] for p in note["points"]]
 
-    if sorted(p["metric"] for p in points) != sorted(expected):
+    if set(metrics) != set(expected):
         problems.append("wrong_metrics")
+    if len(metrics) != len(set(metrics)):
+        problems.append("duplicate_point")
 
-    for p in points:
+    for p in note["points"]:
         issue = expected.get(p["metric"])
         if issue is None:
             continue
         if p["direction"] != issue["direction"]:
             problems.append("wrong_direction")
+
+        text = p["advice"]
+        if p["metric"] == "tempo_ratio":
+            text = RATIO_SUFFIX.sub("", text)
+        numbers = set(numbers_in(text))
+
         # A number must belong to THIS metric, not just appear somewhere.
         allowed = {float(issue[k]) for k in ("value", "low", "high", "gap")}
-        if any(n not in allowed for n in numbers_in(p["advice"])):
+        if numbers - allowed:
             problems.append("invented_number")
+
+        # Too high should aim for the top of the range, too low for the bottom.
+        near, far = ("high", "low") if issue["direction"] == "too_high" else ("low", "high")
+        if float(issue[far]) in numbers and float(issue[near]) not in numbers:
+            problems.append("wrong_target")
     return problems

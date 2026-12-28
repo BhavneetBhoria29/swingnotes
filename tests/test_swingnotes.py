@@ -59,3 +59,31 @@ def test_german_decimal_comma():
     note = {"points": [{"metric": "tempo_ratio", "direction": "too_low",
                         "advice": "Dein Tempo liegt bei 2,2."}]}
     assert check(note, issues) == []
+
+
+def tempo_note(advice):
+    return {"points": [{"metric": "tempo_ratio", "direction": "too_low", "advice": advice}]}
+
+
+@pytest.mark.parametrize("advice, expected", [
+    ("Aim for between 2.5 and 3.5 to 1.", []),        # real Gemma note, wrongly rejected before
+    ("Aim for 2.5:1.", []),
+    ("Increase it to 1.5.", ["invented_number"]),     # must not be mistaken for "to 1"
+    ("Increase it to around 3.0.", ["invented_number"]),
+])
+def test_ratio_notation(advice, expected):
+    assert check(tempo_note(advice), find_issues({**GOOD, "tempo_ratio": 2.3})) == expected
+
+
+def test_wrong_end_of_range():
+    # Real Gemma note that passed before: 80 is the minimum, not the maximum.
+    issues = find_issues({**GOOD, "shoulder_turn_deg": 104.7})
+    note = {"points": [{"metric": "shoulder_turn_deg", "direction": "too_high",
+                        "advice": "Reduce your shoulder turn to a maximum of 80 degrees."}]}
+    assert check(note, issues) == ["wrong_target"]
+
+
+def test_duplicate_point():
+    issues = find_issues({**GOOD, "shoulder_turn_deg": 70})
+    point = template_note(issues, "en")["points"][0]
+    assert check({"points": [point, point]}, issues) == ["duplicate_point"]
