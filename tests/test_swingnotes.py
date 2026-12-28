@@ -5,7 +5,7 @@ import httpx
 import pytest
 
 from swingnotes.analysis import find_issues
-from swingnotes.coach import build_messages, coach, template_note
+from swingnotes.coach import build_messages, coach, parse_note, schema_for, template_note
 from swingnotes.guard import check
 
 GOOD = {"shoulder_turn_deg": 90, "hip_turn_deg": 42, "tempo_ratio": 3.0, "clubhead_speed_mph": 95}
@@ -108,3 +108,32 @@ def test_current_value_is_not_a_target(advice, expected):
     issues = find_issues({**GOOD, "tempo_ratio": 4.1})
     note = {"points": [{"metric": "tempo_ratio", "direction": "too_high", "advice": advice}]}
     assert check(note, issues) == expected
+
+
+@pytest.mark.parametrize("change, advice, expected", [
+    # Real notes that passed v3
+    ({"hip_turn_deg": 57.5}, "Increase your hip turn to 50 degrees.", ["wrong_advice"]),
+    ({"tempo_ratio": 4.1}, "Slow down your backswing to 3.5 to 1 ratio.", ["wrong_advice"]),
+    # Correct notes that must still pass
+    ({"hip_turn_deg": 57.5}, "Reduce your hip turn to 50 degrees to increase control.", []),
+    ({"clubhead_speed_mph": 119.6}, "Slow down your swing to 105 mph.", []),
+    ({"tempo_ratio": 4.1}, "Increase your downswing time to reach 3.5.", []),
+    ({"tempo_ratio": 2.1}, "Slow down your backswing to reach 2.5.", []),
+])
+def test_advice_points_the_right_way(change, advice, expected):
+    issues = find_issues({**GOOD, **change})
+    raw = json.dumps({issues[0]["metric"]: advice})
+    assert check(parse_note(raw, issues), issues) == expected
+
+
+def test_schema_has_one_field_per_finding():
+    issues = find_issues(BAD)
+    assert schema_for(issues)["required"] == ["shoulder_turn_deg", "tempo_ratio"]
+
+
+@pytest.mark.parametrize("raw", ["not json", "[]", '{"tempo_ratio": 3}'])
+def test_broken_answers_fall_back(raw):
+    client = httpx.Client(transport=httpx.MockTransport(
+        lambda request: httpx.Response(200, json={"message": {"content": raw}})))
+    result = coach(BAD, client=client)
+    assert (result["source"], result["problems"]) == ("template", ["invalid_json"])

@@ -7,6 +7,26 @@ RATIO_SUFFIX = re.compile(r"\s*(?:to|zu|:)\s*1(?![.,]?\d)")
 # The second number in "3.5 to 4.1", "3.5-4.1", "3,5 bis 4,1" or "3.5 and 4.1"
 RANGE_END = re.compile(r"\d\s*(?:to|and|bis|und|-|–)\s*(\d+(?:[.,]\d+)?)")
 
+UP = re.compile(r"\b(?:increas|rais|boost|erhöh|steiger|vergrößer)\w*", re.I)
+DOWN = re.compile(r"\b(?:reduc|decreas|lower|limit|reduzier|verringer|senk|verkleiner)\w*", re.I)
+# Tempo ratio is backswing time / downswing time, so a slower backswing raises it.
+SLOWER_BACKSWING = re.compile(r"\bslow\w*\s+(?:down\s+)?(?:your\s+|the\s+)?backswing", re.I)
+FASTER_BACKSWING = re.compile(
+    r"\b(?:speed(?:ing)?\s+up|quicken|shorten|faster|quicker)\s+(?:your\s+|the\s+)?backswing", re.I)
+
+
+def wrong_way(text: str, issue: dict) -> bool:
+    """True if the sentence tells the player to change in the wrong direction."""
+    too_high = issue["direction"] == "too_high"
+    if issue["metric"] == "tempo_ratio":
+        if (SLOWER_BACKSWING if too_high else FASTER_BACKSWING).search(text):
+            return True
+        if "downswing" in text.lower():
+            return False  # changing the downswing moves the ratio the other way
+    wrong, right = (UP, DOWN) if too_high else (DOWN, UP)
+    # "Reduce your turn to increase control" is fine, so the right word wins.
+    return bool(wrong.search(text)) and not right.search(text)
+
 
 def numbers_in(text: str) -> list[float]:
     # Accept the German decimal comma: 2,4 means 2.4
@@ -49,4 +69,7 @@ def check(note: dict, issues: list[dict]) -> list[str]:
         elif any(float(end.replace(",", ".")) == float(issue["value"])
                  for end in RANGE_END.findall(text)):
             problems.append("wrong_target")
+
+        if wrong_way(p["advice"], issue):
+            problems.append("wrong_advice")
     return problems

@@ -6,9 +6,7 @@ import json
 import sys
 from collections import Counter
 
-from pydantic import ValidationError
-
-from swingnotes.coach import Note
+from swingnotes.coach import parse_note
 from swingnotes.guard import check
 
 report = json.load(open(sys.argv[1], encoding="utf-8"))
@@ -17,8 +15,8 @@ for model, r in report.items():
     counts, changed, passed = Counter(), [], 0
     for x in called:
         try:
-            problems = check(Note.model_validate_json(x["raw"]).model_dump(), x["issues"])
-        except ValidationError:
+            problems = check(parse_note(x["raw"], x["issues"]), x["issues"])
+        except ValueError:
             problems = ["invalid_json"]
         passed += not problems
         counts.update(set(problems))

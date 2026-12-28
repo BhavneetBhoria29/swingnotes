@@ -4,7 +4,7 @@ import os
 import time
 
 import httpx
-from pydantic import BaseModel, ValidationError
+from pydantic import BaseModel
 from typing import Literal
 
 from .analysis import RANGES, find_issues
@@ -26,7 +26,7 @@ class Note(BaseModel):
 
 SYSTEM = """You write short notes for a golf coach.
 Rules:
-- Write exactly one point for each finding, using its metric and direction.
+- Write one advice for each finding, using its metric as the key.
 - Each advice is one or two plain sentences in {language}.
 - Tell the player to move from the current value to the target value.
 - Only use those two numbers. Never add other numbers, ranges, reps or percentages.
@@ -40,7 +40,7 @@ def build_messages(issues: list[dict], lang: str) -> list[dict]:
             "name": RANGES[i["metric"]][lang],
             "unit": RANGES[i["metric"]]["unit"],
             "meaning": RANGES[i["metric"]]["meaning"],
-            "direction": i["direction"],
+            "change": "increase" if i["direction"] == "too_low" else "decrease",
             # The model never sees the range, so it can't pick the wrong end of it.
             "current_value": i["value"],
             "target_value": i["target"],
@@ -54,11 +54,34 @@ def build_messages(issues: list[dict], lang: str) -> list[dict]:
     ]
 
 
-def ask_model(client: httpx.Client, model: str, messages: list[dict]) -> str:
+def schema_for(issues: list[dict]) -> dict:
+    """One text field per finding, so duplicates and wrong metrics can't happen."""
+    metrics = [i["metric"] for i in issues]
+    return {
+        "type": "object",
+        "properties": {m: {"type": "string"} for m in metrics},
+        "required": metrics,
+        "additionalProperties": False,
+    }
+
+
+def parse_note(raw: str, issues: list[dict]) -> dict:
+    """Turn the model's answer into points. Raises ValueError if it can't."""
+    data = json.loads(raw)
+    if not isinstance(data, dict):
+        raise ValueError("expected a JSON object")
+    if "points" not in data:  # results saved before v4 already have points
+        directions = {i["metric"]: i["direction"] for i in issues}
+        data = {"points": [{"metric": m, "direction": directions.get(m), "advice": text}
+                           for m, text in data.items()]}
+    return Note.model_validate(data).model_dump()
+
+
+def ask_model(client: httpx.Client, model: str, messages: list[dict], schema: dict) -> str:
     response = client.post(f"{OLLAMA_URL}/api/chat", json={
         "model": model,
         "messages": messages,
-        "format": Note.model_json_schema(),  # forces valid JSON in our shape
+        "format": schema,  # forces valid JSON in our shape
         "stream": False,
         "options": {"temperature": 0, "seed": 42, "num_ctx": 2048, "num_predict": 400},
     })
@@ -94,16 +117,16 @@ def coach(swing: dict, model: str = MODELS[0], lang: str = "en",
     client = client or httpx.Client(timeout=120)
     start = time.perf_counter()
     try:
-        raw = ask_model(client, model, build_messages(issues, lang))
+        raw = ask_model(client, model, build_messages(issues, lang), schema_for(issues))
     finally:
         if own_client:
             client.close()
     result["seconds"] = round(time.perf_counter() - start, 2)
 
     try:
-        note = Note.model_validate_json(raw).model_dump()
+        note = parse_note(raw, issues)
         problems = check(note, issues)
-    except ValidationError:
+    except ValueError:  # covers broken JSON and wrong types
         note, problems = None, ["invalid_json"]
 
     result["problems"] = problems
