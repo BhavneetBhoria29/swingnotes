@@ -4,6 +4,8 @@ import re
 NUMBER = re.compile(r"\d+(?:[.,]\d+)?")
 # "3 to 1", "3 zu 1" and "3:1" are ways to write a ratio, so the 1 isn't a claim.
 RATIO_SUFFIX = re.compile(r"\s*(?:to|zu|:)\s*1(?![.,]?\d)")
+# The second number in "3.5 to 4.1", "3.5-4.1", "3,5 bis 4,1" or "3.5 and 4.1"
+RANGE_END = re.compile(r"\d\s*(?:to|and|bis|und|-|–)\s*(\d+(?:[.,]\d+)?)")
 
 
 def numbers_in(text: str) -> list[float]:
@@ -42,5 +44,9 @@ def check(note: dict, issues: list[dict]) -> list[str]:
         # Too high should aim for the top of the range, too low for the bottom.
         near, far = ("high", "low") if issue["direction"] == "too_high" else ("low", "high")
         if float(issue[far]) in numbers and float(issue[near]) not in numbers:
+            problems.append("wrong_target")
+        # "Aim for 3.5 to 4.1" is wrong when 4.1 is the value being corrected.
+        elif any(float(end.replace(",", ".")) == float(issue["value"])
+                 for end in RANGE_END.findall(text)):
             problems.append("wrong_target")
     return problems

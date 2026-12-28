@@ -12,9 +12,11 @@ from swingnotes.coach import MODELS, ask_model, coach
 parser = argparse.ArgumentParser()
 parser.add_argument("--lang", choices=["en", "de"], default="en")
 parser.add_argument("--models", nargs="+", default=list(MODELS))
+parser.add_argument("--data", default="data/swings.json")
+parser.add_argument("--out", help="where to save, default data/results_LANG.json")
 args = parser.parse_args()
 
-rows = json.loads(Path("data/swings.json").read_text())
+rows = json.loads(Path(args.data).read_text())
 report = {}
 with httpx.Client(timeout=300) as client:
     for model in args.models:
@@ -34,6 +36,6 @@ with httpx.Client(timeout=300) as client:
         }
         print(model, {k: v for k, v in report[model].items() if k != "results"})
 
-out = Path(f"data/results_{args.lang}.json")
+out = Path(args.out or f"data/results_{args.lang}.json")
 out.write_text(json.dumps(report, indent=2, ensure_ascii=False), encoding="utf-8")
 print("Saved", out)

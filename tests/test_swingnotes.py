@@ -92,3 +92,19 @@ def test_duplicate_point():
 def test_prompt_explains_each_metric():
     prompt = build_messages(find_issues(BAD), "en")[1]["content"]
     assert "backswing time divided by downswing time" in prompt
+
+
+def test_model_sees_the_target_but_not_the_range():
+    prompt = build_messages(find_issues({**GOOD, "tempo_ratio": 4.1}), "en")[1]["content"]
+    assert '"target_value": 3.5' in prompt
+    assert "2.5" not in prompt
+
+
+@pytest.mark.parametrize("advice, expected", [
+    ("Aim for a tempo ratio of 3.5 to 4.1.", ["wrong_target"]),  # real Llama note that passed
+    ("Bring it down from 4.1 to 3.5.", []),
+])
+def test_current_value_is_not_a_target(advice, expected):
+    issues = find_issues({**GOOD, "tempo_ratio": 4.1})
+    note = {"points": [{"metric": "tempo_ratio", "direction": "too_high", "advice": advice}]}
+    assert check(note, issues) == expected

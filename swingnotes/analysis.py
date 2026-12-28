@@ -22,6 +22,8 @@ def find_issues(swing: dict, top: int = 2) -> list[dict]:
             "value": value,
             "low": r["low"],
             "high": r["high"],
+            # Code picks the goal: the nearest edge of the range.
+            "target": r["low"] if too_low else r["high"],
             "gap": round(gap, 2),
             # Divide by range width so degrees and mph can be compared.
             "severity": round(gap / (r["high"] - r["low"]), 3),
