@@ -1,0 +1,61 @@
+import json
+from pathlib import Path
+
+import httpx
+import pytest
+
+from swingnotes.analysis import find_issues
+from swingnotes.coach import coach, template_note
+from swingnotes.guard import check
+
+GOOD = {"shoulder_turn_deg": 90, "hip_turn_deg": 42, "tempo_ratio": 3.0, "clubhead_speed_mph": 95}
+BAD = {**GOOD, "shoulder_turn_deg": 70, "tempo_ratio": 2.2}
+
+
+def fake_model(points):
+    def reply(request):
+        return httpx.Response(200, json={"message": {"content": json.dumps({"points": points})}})
+    return httpx.Client(transport=httpx.MockTransport(reply))
+
+
+def test_finds_every_planted_issue():
+    for row in json.loads(Path("data/swings.json").read_text()):
+        assert {i["metric"]: i["direction"] for i in find_issues(row["swing"])} == row["expected"]
+
+
+def test_clean_swing_never_calls_model():
+    def fail(request):
+        raise AssertionError("model was called")
+    client = httpx.Client(transport=httpx.MockTransport(fail))
+    assert coach(GOOD, client=client)["source"] == "none"
+
+
+@pytest.mark.parametrize("lang", ["en", "de"])
+def test_template_passes_its_own_guard(lang):
+    issues = find_issues(BAD)
+    assert check(template_note(issues, lang), issues) == []
+
+
+def test_good_note_is_used():
+    points = template_note(find_issues(BAD), "en")["points"]
+    assert coach(BAD, client=fake_model(points))["source"] == "model"
+
+
+@pytest.mark.parametrize("change, problem", [
+    ({"advice": "Turn 15 degrees more."}, "invented_number"),
+    ({"direction": "too_high"}, "wrong_direction"),
+    ({"metric": "hip_turn_deg"}, "wrong_metrics"),
+])
+def test_bad_note_falls_back(change, problem):
+    points = template_note(find_issues(BAD), "en")["points"]
+    points[0] = {**points[0], **change}
+    result = coach(BAD, client=fake_model(points))
+    assert problem in result["problems"]
+    assert result["source"] == "template"
+
+
+def test_german_decimal_comma():
+    issues = find_issues({**GOOD, "tempo_ratio": 2.2})
+    note = {"points": [{"metric": "tempo_ratio", "direction": "too_low",
+                        "advice": "Dein Tempo liegt bei 2,2."}]}
+    assert check(note, issues) == []

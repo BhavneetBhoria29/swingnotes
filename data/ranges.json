@@ -1,0 +1,6 @@
+{
+  "shoulder_turn_deg": {"low": 80, "high": 100, "en": "shoulder turn", "de": "Schulterdrehung", "unit": "degrees"},
+  "hip_turn_deg": {"low": 35, "high": 50, "en": "hip turn", "de": "Hüftdrehung", "unit": "degrees"},
+  "tempo_ratio": {"low": 2.5, "high": 3.5, "en": "tempo ratio", "de": "Tempoverhältnis", "unit": "to 1"},
+  "clubhead_speed_mph": {"low": 85, "high": 105, "en": "clubhead speed", "de": "Schlägerkopfgeschwindigkeit", "unit": "mph"}
+}
